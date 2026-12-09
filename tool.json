@@ -1,7 +1,7 @@
 {
   "id": "collectorcatalogue",
   "title": "Collector Catalogue",
-  "description": "Record what you own, what you paid and where you found it. Search your shelves and export a backup from this browser.",
+  "description": "Keep a personal inventory, look up coins on Numista, record purchase costs and export a backup.",
   "category": "projects",
   "tags": [
     "inventory",
@@ -10,7 +10,8 @@
     "stamps",
     "coins",
     "banknotes",
-    "personal catalogue"
+    "personal catalogue",
+    "Numista"
   ],
   "icon": "list-ordered",
   "url": "/collectorcatalogue/",
@@ -19,6 +20,6 @@
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "Your entries stay in this browser. You can save a JSON backup and merge it on another device."
+    "detail": "Entries stay in this browser. Optional coin searches send the words you enter to CoolCode and Numista. You can keep a reference link."
   }
 }

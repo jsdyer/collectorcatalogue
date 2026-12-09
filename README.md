@@ -3,12 +3,12 @@
 [Open Collector Catalogue](https://coolcode.ca/collectorcatalogue/) · By Jeffrey Dyer
 
 <!-- coolcode:guide -->
-Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. Different currencies stay separate. Nothing is uploaded to a collection server.
+Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. Different currencies stay separate. An optional Numista search sends only your separate search terms as lookup input. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local.
 <!-- /coolcode:guide -->
 
 ## Expand or customize
 
-Type any category or add suggestions to the kinds list in web/index.html. The version 1 schema and merge rules live in web/model.mjs. Keep old backups readable when adding fields. The browser keeps plain local storage shared by this origin. Download backups before clearing it. A matching ID with changed contents gets a new ID on merge. The tool never fetches reference links automatically. The optional incoming link from Mint Marks contains only a coin label. No remote price estimates are stored.
+Type any category or add suggestions to the kinds list in web/index.html. The version 1 schema and merge rules live in web/model.mjs. Keep old backups readable when adding fields. The browser keeps plain local storage shared by this origin. Download backups before clearing it. A matching ID with changed contents gets a new ID on merge. The tool never fetches reference links automatically. The optional incoming link from Mint Marks contains only a coin label. The optional lookup uses the same uncached Worker endpoint, NUMISTA_API_KEY secret and shared quota as Mint Marks. No additional secret belongs here. Only the chosen N# URL enters the form. No returned descriptions, images or prices enter storage or backups. Search manually on Numista if the allowance runs out.
 
 ## Check and publish
 

@@ -1,8 +1,10 @@
+import { lookup } from "./numista.mjs";
 import { validate, merge, totals } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
   form = $("entry"),
   key = "coolcode.collectorcatalogue.v1",
   q = new URLSearchParams(location.search);
+lookup(form);
 let rows = [],
   edit = null,
   locked = false,
@@ -68,7 +70,8 @@ function render() {
         el("p", r.note),
       );
       if (r.link) {
-        let a = el("a", "Open reference ↗");
+        const n = /^https:\/\/en\.numista\.com\/(\d+)\/?$/.exec(r.link);
+        let a = el("a", n ? "Numista N#" + n[1] + " ↗" : "Open reference ↗");
         a.href = r.link;
         a.rel = "noreferrer";
         a.target = "_blank";

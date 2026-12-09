@@ -21,6 +21,11 @@
 <div class="grid"><article><h2>My shelves</h2><p id="summary" class="big"></p><div id="totals"></div><p class="note">Totals are purchase costs by currency. Leave an unknown cost blank. Each price covers the whole entry.</p>
 <label>Search by name, year, type, place or notes<input type="search" id="find"></label><p id="empty">Start with something you own. Try a coin from your pocket, a postcard or an old computer.</p><div id="list"></div></article>
 <aside><h2 id="action">Add something</h2>
+<details id="coin-search"><summary>Find a coin on Numista</summary>
+<p>Search by country, value and year. Open a match to check the design. You can attach its catalogue number to your entry.</p>
+<p class="note">Only the words you submit here go to CoolCode and <a href="https://en.numista.com/" rel="noreferrer">Numista</a> for this lookup. Your shelf, costs and notes stay in this browser. Results are temporary. Your backup keeps the reference link you choose.</p>
+<form id="lookup"><label>Coin to look up<input type="search" required minlength="2" maxlength="70" autocomplete="off" placeholder="Canada 25 cents 1991"></label><button>Search Numista</button></form>
+<p id="notice" role="status"></p><ul id="matches"></ul></details>
 <form id="entry">
 <label>Name<input name="item" required maxlength="160" placeholder="1991 Canadian quarter"></label>
 <div class="row"><label>Type<input name="kind" list="kinds" maxlength="50" placeholder="Coin"></label><datalist id="kinds"><option>Coin</option><option>Stamp</option><option>Postcard</option><option>Banknote</option><option>Computer</option><option>Book</option></datalist><label>Year or era<input name="year" maxlength="50" placeholder="Around 1900"></label></div>

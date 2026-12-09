@@ -25,8 +25,41 @@ with sync_playwright() as pw:
         p.goto(base)
         p.goto(base + "?kind=Coin&item=Quarter")
         p.fill("[name=cost]", "1.25")
+        import json
+
+        requests = []
+
+        def search(route):
+            requests.append(route.request.post_data_json)
+            route.fulfill(
+                status=200 if len(requests) == 1 else 429,
+                headers={
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Headers": "Content-Type",
+                },
+                body='<a data-n="351" href="https://example.org/">Temporary title</a><a data-n="bad">bad</a>',
+            )
+
+        p.route("**/api/mintmarks/search", search)
+        p.fill("[name=note]", "Private shelf")
+        p.click("#coin-search summary")
+        p.fill("#lookup input", "Canada 25 cents 1991")
+        assert not requests
+        p.click("#lookup button")
+        p.click("#matches button")
+        assert requests == [dict(q="Canada 25 cents 1991")]
+        assert p.input_value("[name=link]") == "https://en.numista.com/351"
         p.click("#submit")
         p.reload()
+        assert "Numista N#351" in p.inner_text("#list")
+        assert "Temporary title" not in p.evaluate("JSON.stringify(localStorage)")
+        p.click("#coin-search summary")
+        p.fill("#lookup input", "Canada")
+        p.click("#lookup button")
+        p.wait_for_function(
+            "document.querySelector('#notice').textContent.includes('limit')"
+        )
+        assert not p.locator("#matches li").count()
         assert "CAD 1.25" in p.inner_text("#totals")
         p.click("#list button:first-of-type")
         p.fill("[name=item]", "Quarter <sample>")
