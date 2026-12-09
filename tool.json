@@ -19,7 +19,7 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
+    "mode": "mixed",
     "detail": "Entries stay in this browser. Optional coin searches send the words you enter to CoolCode and Numista. You can keep a reference link."
   }
 }
