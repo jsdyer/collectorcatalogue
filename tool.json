@@ -1,7 +1,7 @@
 {
   "id": "collectorcatalogue",
   "title": "Collector Catalogue",
-  "description": "Keep a personal inventory, look up coins on Numista, record purchase costs and export a backup.",
+  "description": "Keep a personal inventory, track purchase costs and look up coin specifications and available photos on Numista.",
   "category": "projects",
   "tags": [
     "inventory",
@@ -11,7 +11,8 @@
     "coins",
     "banknotes",
     "personal catalogue",
-    "Numista"
+    "Numista",
+    "coin photos"
   ],
   "icon": "list-ordered",
   "url": "/collectorcatalogue/",
@@ -20,6 +21,6 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Entries stay in this browser. Optional coin searches send the words you enter to CoolCode and Numista. You can keep a reference link."
+    "detail": "Entries stay in your browser. Optional searches and previews contact Numista through CoolCode. Only a chosen reference link goes into your inventory."
   }
 }
