@@ -236,3 +236,5 @@ textarea {
 #matches { padding: 0; list-style: none; }
 #matches li { margin: 1rem 0; overflow-wrap: anywhere; }
 #matches button { display: block; margin-top: 0.4rem; }
+
+#matches figure{margin:1rem 0}#matches img{max-width:100%;height:auto}#matches li{overflow-wrap:anywhere;margin-block:1rem}#matches button{white-space:normal;height:auto;margin-block:.3rem}#matches [role=status]{line-height:1.55}

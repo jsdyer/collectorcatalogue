@@ -3,7 +3,7 @@
 [Open Collector Catalogue](https://coolcode.ca/collectorcatalogue/) · By Jeffrey Dyer
 
 <!-- coolcode:guide -->
-Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. Different currencies stay separate. An optional Numista search sends only your separate search terms as lookup input. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local.
+Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local.
 <!-- /coolcode:guide -->
 
 ## Expand or customize
