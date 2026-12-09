@@ -1,16 +1,24 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "collectorcatalogue",
+  "title": "Collector Catalogue",
+  "description": "Record what you own, what you paid and where you found it. Search your shelves and export a backup from this browser.",
+  "category": "projects",
+  "tags": [
+    "inventory",
+    "collections",
+    "collectibles",
+    "stamps",
+    "coins",
+    "banknotes",
+    "personal catalogue"
+  ],
+  "icon": "list-ordered",
+  "url": "/collectorcatalogue/",
+  "source": "https://github.com/jsdyer/collectorcatalogue",
   "hosting": "project",
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "detail": "Your entries stay in this browser. You can save a JSON backup and merge it on another device."
   }
 }

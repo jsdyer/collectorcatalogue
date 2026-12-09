@@ -1,7 +1,92 @@
-// Keep transformations separate from the DOM so they can be tested directly.
-export function cleanLines(text) {
-  if (typeof text !== 'string') throw new TypeError('Expected text');
-  const lines = text.split(/\r\n|\r|\n/).map(line => line.trim()).filter(Boolean);
-  const unique = [...new Set(lines)];
-  return { text: unique.join('\n'), count: unique.length, removed: lines.length - unique.length };
+const requireValue = (ok, msg = "Invalid catalogue entry.") => {
+  if (!ok) throw Error(msg);
+};
+export function validate(data) {
+  requireValue(
+    data?.version === 1 &&
+      Array.isArray(data.entries) &&
+      data.entries.length <= 20000,
+    "Expected a version 1 catalogue backup with up to 20,000 entries.",
+  );
+  const ids = new Set();
+  return data.entries.map((r) => {
+    let out = {};
+    for (const [k, max] of Object.entries({
+      id: 80,
+      item: 160,
+      kind: 50,
+      year: 50,
+      qty: 7,
+      cost: 15,
+      currency: 3,
+      note: 3000,
+      link: 800,
+    })) {
+      requireValue(typeof r?.[k] === "string" && r[k].length <= max);
+      out[k] = r[k].trim();
+    }
+    requireValue(
+      out.id && !ids.has(out.id) && out.item,
+      "Each entry needs a unique ID and a name.",
+    );
+    ids.add(out.id);
+    requireValue(
+      /^[A-Za-z]{3}$/.test(out.currency) &&
+        /^[1-9]\d*$/.test(out.qty) &&
+        +out.qty <= 1000000,
+    );
+    out.currency = out.currency.toUpperCase();
+    if (out.cost !== "") {
+      requireValue(
+        /^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(out.cost) &&
+          +out.cost <= 100000000,
+        "Use a non-negative cost with up to two decimal places.",
+      );
+      out.cost = (+out.cost).toFixed(2);
+    }
+    if (out.link) {
+      const u = new URL(out.link);
+      requireValue(
+        ["http:", "https:"].includes(u.protocol) && !u.username && !u.password,
+        "Use a public http or https reference.",
+      );
+    }
+    return out;
+  });
+}
+export function merge(old, extra, id) {
+  const rows = [...old],
+    ids = new Set(old.map((r) => r.id)),
+    key = (r) =>
+      JSON.stringify([
+        r.item,
+        r.kind,
+        r.year,
+        r.qty,
+        r.cost,
+        r.currency,
+        r.note,
+        r.link,
+      ]),
+    seen = new Set(old.map(key));
+  for (const r of extra) {
+    if (seen.has(key(r)) && ids.has(r.id)) continue;
+    const x = ids.has(r.id) ? { ...r, id: id() } : r;
+    rows.push(x);
+    ids.add(x.id);
+    seen.add(key(x));
+  }
+  return validate({ version: 1, entries: rows });
+}
+export function totals(rows) {
+  let n = 0,
+    unknown = 0,
+    by = {};
+  for (const r of rows) {
+    n += +r.qty;
+    if (r.cost === "") unknown++;
+    else
+      by[r.currency] = (by[r.currency] || 0) + Math.round(100 * Number(r.cost));
+  }
+  return { n, unknown, by };
 }

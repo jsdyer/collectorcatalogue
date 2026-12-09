@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en-CA" data-theme="forest">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
+  <title>Keep a personal coin, stamp and collectible inventory · CoolCode</title>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
@@ -16,25 +16,20 @@
     <h1>{{TITLE}}</h1>
     <p class="intro">{{DESCRIPTION}}</p>
     {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<noscript>Enable JavaScript to use the interactive controls.</noscript>
+
+<div class="grid"><article><h2>My shelves</h2><p id="summary" class="big"></p><div id="totals"></div><p class="note">Totals are purchase costs by currency. Leave an unknown cost blank. Each price covers the whole entry.</p>
+<label>Search by name, year, type, place or notes<input type="search" id="find"></label><p id="empty">Start with something you own. Try a coin from your pocket, a postcard or an old computer.</p><div id="list"></div></article>
+<aside><h2 id="action">Add something</h2>
+<form id="entry">
+<label>Name<input name="item" required maxlength="160" placeholder="1991 Canadian quarter"></label>
+<div class="row"><label>Type<input name="kind" list="kinds" maxlength="50" placeholder="Coin"></label><datalist id="kinds"><option>Coin</option><option>Stamp</option><option>Postcard</option><option>Banknote</option><option>Computer</option><option>Book</option></datalist><label>Year or era<input name="year" maxlength="50" placeholder="Around 1900"></label></div>
+<div class="row"><label>Quantity<input name="qty" type="number" min="1" max="1000000" required value="1"></label><label>Paid for this lot<input name="cost" type="number" min="0" max="100000000" step=".01" placeholder="Optional"></label><label>Currency code<input name="currency" required pattern="[A-Za-z]{3}" maxlength="3" value="CAD"></label></div>
+<label>Condition, location and story<textarea name="note" rows="3" maxlength="3000" placeholder="Found in change in Halifax. Top shelf, tray 2."></textarea></label>
+<label>Reference link, optional<input name="link" type="url" maxlength="800" placeholder="https://"></label>
+<p class="row"><button class="primary" id="submit">Save entry</button><button type="button" id="cancel">Clear form</button></p></form>
+<p id="message" role="status"></p><p class="note">Entries stay in this browser on this device. Other people using the same browser profile may see them. Avoid sensitive details. Clearing site data can erase the catalogue.</p></aside></div>
+<section class="tint"><h2>Keep a copy</h2><p>Download a private backup for another browser or for safekeeping. Import adds new entries, skips identical copies and keeps both versions if an entry changed. Review the file before sharing.</p><button id="backup">Download JSON backup</button><label>Choose a backup to merge<input type="file" accept=".json,application/json" id="file"></label><button id="merge">Merge backup</button><p role="status" id="transfer"></p></section>
+<p><a href="/mintmarks/">Look up Canadian coins</a> · <a href="/stampshelf/">Visit the 1892 stamp shop</a> · <a href="/retrocomputerstore/">Browse original computer prices</a></p>
+<!-- common-use-links -->
+<footer>By Jeffrey Dyer · {{ISSUE_LINK}} · <a href="/datadrawer/">Explore Data Drawer</a></footer></main></body></html>

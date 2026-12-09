@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import ROOT, build, metadata
 
@@ -28,9 +29,9 @@ class BuildTests(unittest.TestCase):
         self.edit(title='<img src=x onerror="bad()">')
         build(self.root)
         page = (self.root / "dist/index.html").read_text()
-        self.assertIn('&lt;img', page)
-        self.assertNotIn('<img', page)
-        self.assertNotIn('{{', page)
+        self.assertIn("&lt;img", page)
+        self.assertNotIn("<img", page)
+        self.assertNotIn("{{", page)
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
@@ -42,23 +43,38 @@ class BuildTests(unittest.TestCase):
             ("jsdyer", "my-tool", True),
         ]:
             with self.subTest(owner=owner, slug=slug):
-                self.edit(id=slug, url=f"/{slug}/", source=f"https://github.com/{owner}/{slug}")
+                self.edit(
+                    id=slug,
+                    url=f"/{slug}/",
+                    source=f"https://github.com/{owner}/{slug}",
+                )
                 build(self.root)
                 page = (self.root / "dist/index.html").read_text()
-                self.assertEqual('/assets/tool-metrics.js' in page, enabled)
-                self.assertEqual('data-coolcode-commitments' in page, enabled)
+                self.assertEqual("/assets/tool-metrics.js" in page, enabled)
+                self.assertEqual("data-coolcode-commitments" in page, enabled)
                 self.assertEqual('href="/about/#our-commitments"' in page, enabled)
-                self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
+                self.assertEqual(
+                    f"https://coolcode.ca/report/?tool={slug}" in page, enabled
+                )
                 self.assertNotIn("{{", page)
 
     def test_common_pages_are_opt_in_and_preserve_root_search_title_and_stats(self):
-        self.edit(id="example", url="/example/", source="https://github.com/jsdyer/example")
+        self.edit(
+            id="example", url="/example/", source="https://github.com/jsdyer/example"
+        )
         build(self.root)
         route = self.root / "dist/remove-duplicate-cities/index.html"
         self.assertFalse(route.exists())
         entry = self.root / "web/index.html"
-        entry.write_text(re.sub(r"<title>.*?</title>", "<title>Custom search title · CoolCode</title>",
-                                entry.read_text(), count=1, flags=re.S))
+        entry.write_text(
+            re.sub(
+                r"<title>.*?</title>",
+                "<title>Custom search title · CoolCode</title>",
+                entry.read_text(),
+                count=1,
+                flags=re.S,
+            )
+        )
         shutil.copytree(ROOT / "examples/common-pages", self.root / "common-pages")
         build(self.root)
         root = (self.root / "dist/index.html").read_text()
@@ -66,11 +82,16 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./remove-duplicate-cities/"', root)
         self.assertIn('rel="canonical" href="https://coolcode.ca/example/"', root)
         page = route.read_text()
-        self.assertIn("<title>Remove duplicate cities from a list · CoolCode</title>", page)
-        self.assertIn('rel="canonical" href="https://coolcode.ca/example/remove-duplicate-cities/"', page)
+        self.assertIn(
+            "<title>Remove duplicate cities from a list · CoolCode</title>", page
+        )
+        self.assertIn(
+            'rel="canonical" href="https://coolcode.ca/example/remove-duplicate-cities/"',
+            page,
+        )
         self.assertIn('src="../app.mjs"', page)
         self.assertIn('data-tool-id="example"', page)
-        self.assertEqual(page.count('data-coolcode-commitments'), 1)
+        self.assertEqual(page.count("data-coolcode-commitments"), 1)
         self.assertIn('src="/assets/tool-metrics.js"', page)
         self.assertIn("Vancouver\nHalifax\nCharlottetown</textarea>", page)
 
@@ -80,15 +101,24 @@ class BuildTests(unittest.TestCase):
         manifest = directory / "manifest.json"
         for slug in ("../escape", "/absolute", "a/b", "x?name=1", ""):
             with self.subTest(slug=slug):
-                manifest.write_text(json.dumps([{"slug": slug, "title": "T", "description": "D"}]))
+                manifest.write_text(
+                    json.dumps([{"slug": slug, "title": "T", "description": "D"}])
+                )
                 with self.assertRaises(ValueError):
                     build(self.root)
-        manifest.write_text('[{"slug":"data","title":"Data","description":"Some data"}]')
+        manifest.write_text(
+            '[{"slug":"data","title":"Data","description":"Some data"}]'
+        )
         (self.root / "web/data").mkdir()
         with self.assertRaisesRegex(ValueError, "collides"):
             build(self.root)
 
     def test_navigation_on_nested_pages_is_independent_of_counting(self):
+        self.edit(
+            id="example",
+            url="/example/",
+            source="https://github.com/another-owner/example",
+        )
         folder = self.root / "web" / "records"
         folder.mkdir()
         for name, markup in {
@@ -104,18 +134,24 @@ class BuildTests(unittest.TestCase):
         build(self.root)
         out = self.root / "dist" / "records"
         self.assertNotIn("tool-finder.js", (out / "index.html").read_text())
-        self.edit(id="example", url="/example/", source="https://github.com/jsdyer/example")
+        self.edit(
+            id="example", url="/example/", source="https://github.com/jsdyer/example"
+        )
         build(self.root)
         for path in out.glob("*.html"):
             text = path.read_text()
-            self.assertEqual(text.count("tool-finder.js"), int(path.stem in {"index", "count", "finder"}))
+            self.assertEqual(
+                text.count("tool-finder.js"),
+                int(path.stem in {"index", "count", "finder"}),
+            )
             self.assertNotIn("tool-metrics.js", text)
         self.assertIn('referrerpolicy="no-referrer"', (out / "index.html").read_text())
         self.assertNotIn("tool-finder.js", (out.parent / "index.html").read_text())
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
-        with self.assertRaises(ValueError): metadata(self.root)
+        with self.assertRaises(ValueError):
+            metadata(self.root)
 
     def test_requires_a_source_sentence_and_a_guide_note(self):
         (self.root / "README.md").write_text("# A tool")
@@ -134,8 +170,10 @@ class BuildTests(unittest.TestCase):
         build(self.root)
         existing = (self.root / "dist/index.html").read_bytes()
         self.edit(source="javascript:bad()")
-        with self.assertRaises(ValueError): build(self.root)
+        with self.assertRaises(ValueError):
+            build(self.root)
         self.assertEqual((self.root / "dist/index.html").read_bytes(), existing)
 
 
-if __name__ == "__main__": unittest.main()
+if __name__ == "__main__":
+    unittest.main()
