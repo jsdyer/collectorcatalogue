@@ -90,3 +90,17 @@ export function totals(rows) {
   }
   return { n, unknown, by };
 }
+
+export function entryCount(n) {
+  return n + (n === 1 ? " entry" : " entries");
+}
+
+export function inventorySummary(rows) {
+  const { n, by, unknown } = totals(rows);
+  const costs = Object.entries(by).map(([k, v]) => k + " " + (v / 100).toFixed(2));
+  if (unknown) costs.push(entryCount(unknown) + " without a price");
+  return {
+    summary: n + (n === 1 ? " item" : " items") + " · " + entryCount(rows.length),
+    totals: costs.join(" · ") || "No purchase costs recorded.",
+  };
+}

@@ -2,7 +2,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import threading, os
+import threading, os, json
 
 root = Path(__file__).resolve().parents[1]
 server = ThreadingHTTPServer(
@@ -23,9 +23,20 @@ with sync_playwright() as pw:
             lambda r: r.fulfill(body="", content_type="application/javascript"),
         )
         p.goto(base)
+        assert p.inner_text("#summary") == "0 items · 0 entries"
+        p.fill("[name=item]", "1967 penny")
+        p.fill("[name=qty]", "3")
+        p.click("#submit")
+        p.reload()
+        assert p.inner_text("#summary") == "3 items · 1 entry"
+        assert p.inner_text("#totals") == "1 entry without a price"
+        with p.expect_download() as unpriced:
+            p.click("#backup")
+        penny = json.loads(unpriced.value.path().read_text())["entries"]
+        assert len(penny) == 1 and penny[0]["qty"] == "3" and penny[0]["cost"] == ""
+        p.evaluate("localStorage.removeItem('coolcode.collectorcatalogue.v1')")
         p.goto(base + "?kind=Coin&item=Quarter")
         p.fill("[name=cost]", "1.25")
-        import json
 
         requests = []
 
@@ -73,11 +84,25 @@ with sync_playwright() as pw:
         assert "Quarter <sample>" in p.inner_text("#list")
         with p.expect_download() as dl:
             p.click("#backup")
+        quarter = json.loads(dl.value.path().read_text())["entries"]
+        assert len(quarter) == 1 and quarter[0]["cost"] == "1.25"
+        assert quarter[0]["currency"] == "CAD" and quarter[0]["qty"] == "1"
+        assert p.inner_text("#summary") == "1 item · 1 entry"
+        p.set_input_files("#file", unpriced.value.path())
+        p.click("#merge")
+        p.wait_for_function("document.querySelector('#transfer').textContent.includes('1 entry added')")
+        assert p.inner_text("#summary") == "4 items · 2 entries"
+        assert p.inner_text("#totals") == "CAD 1.25 · 1 entry without a price"
         p.set_input_files("#file", dl.value.path())
         p.click("#merge")
         p.wait_for_function(
             "document.querySelector('#transfer').textContent.includes('0 entries added')"
         )
+        with p.expect_download() as combined:
+            p.click("#backup")
+        saved = json.loads(combined.value.path().read_text())["entries"]
+        assert len(saved) == 2 and sum(int(r["qty"]) for r in saved) == 4
+        assert sorted(r["cost"] for r in saved) == ["", "1.25"]
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors
         p.screenshot(path=shots / f"{width}.png")

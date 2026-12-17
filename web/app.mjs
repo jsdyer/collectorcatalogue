@@ -1,5 +1,5 @@
 import { lookup } from "./numista.mjs";
-import { validate, merge, totals } from "./model.mjs";
+import { validate, merge, entryCount, inventorySummary } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
   form = $("entry"),
   key = "coolcode.collectorcatalogue.v1",
@@ -32,13 +32,9 @@ function say(text) {
   $("message").textContent = text;
 }
 function render() {
-  const { n, by, unknown } = totals(rows);
-  $("summary").textContent = n + " items · " + rows.length + " entries";
-  $("totals").textContent =
-    Object.entries(by)
-      .map(([k, v]) => k + " " + (v / 100).toFixed(2))
-      .join(" · ") || "No purchase costs recorded.";
-  if (unknown) $("totals").append(" · " + unknown + " entries without a price");
+  const { summary, totals } = inventorySummary(rows);
+  $("summary").textContent = summary;
+  $("totals").textContent = totals;
   const term = $("find").value.trim().toLowerCase(),
     matches = rows.filter((r) =>
       [r.item, r.kind, r.year, r.note, r.link]
@@ -165,7 +161,7 @@ $("merge").onclick = async () => {
       extra = validate(JSON.parse(await f.text()));
     save(merge(rows, extra, () => crypto.randomUUID()));
     $("transfer").textContent =
-      rows.length - old + " entries added. Existing entries preserved.";
+      entryCount(rows.length - old) + " added. Existing entries preserved.";
   } catch (err) {
     $("transfer").textContent = "Import stopped. " + err.message;
   }
