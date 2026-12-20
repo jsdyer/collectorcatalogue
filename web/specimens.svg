@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 96" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Coin, stamp, postcard, banknote, computer and book</title>
+  <defs>
+    <linearGradient id="gold" x2=".7" y2="1">
+      <stop stop-color="#bd732c"/><stop offset=".34" stop-color="#ffe390"/><stop offset=".52" stop-color="#fff4bb"/><stop offset=".53" stop-color="#f6c061"/><stop offset="1" stop-color="#d18b34"/>
+    </linearGradient>
+    <path id="star" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10" fill="#ffdb85"/>
+    <path id="leaf" d="M0-27 5-16 11-20 9-3 16-11 17-6 25-7 22 1 26 3 12 13 13 17 1 15 2 24H-2L-1 15-13 17-12 13-26 3-22 1-25-7-17-6-16-11-9-3-11-20-5-16Z"/>
+    <pattern id="ridged" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V3" stroke="#643816" stroke-opacity=".42"/></pattern>
+    <pattern id="keys" width="6" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H6M0 0V4" stroke="#79513b"/></pattern>
+    <pattern id="waves" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0L9 9M0 9L9 0" stroke="#296457" opacity=".46"/></pattern>
+  </defs>
+  <!-- Coin -->
+  <g transform="translate(72 47)" stroke="#7b4315">
+    <circle cy="4" r="40" fill="#b87523" stroke="#251b15" stroke-width="2"/>
+    <circle cy="4" r="39" fill="url(#ridged)"/>
+    <circle r="40" fill="url(#gold)" stroke="#553415" stroke-width="2"/>
+    <circle r="38" stroke="#ffe69e" stroke-width="2"/>
+    <circle r="35" stroke-width="2.8" stroke-dasharray=".18 4.7"/>
+    <circle r="31" fill="url(#ridged)"/>
+    <use href="#leaf" y="3" fill="#9e591b" stroke-width="2"/>
+    <use href="#leaf" y="1" fill="url(#gold)"/>
+    <path d="M0-18V15M-15-3-1 10 15-3M-6-11 0 0 6-11" stroke-width="1.25"/>
+    <path d="M-29-22A36 36 0 0 1-15-33" stroke="#fff9d6" stroke-width="3"/>
+    <use href="#star" x="40" y="-28" stroke="none"/>
+    <use href="#star" x="-44" y="12" stroke="none"/>
+  </g>
+  <!-- Perforated stamp -->
+  <g transform="translate(216 48) rotate(-8)">
+    <rect x="-30" y="-36" width="60" height="72" fill="#fff2c5" stroke="#fff2c5" stroke-dasharray=".1 6" stroke-width="7"/>
+    <path d="M-27-34H27V34H-27Z" fill="#b33824"/>
+    <path d="M-24-31H24V22H-24Z" fill="#fc9761" stroke="#711b22"/>
+    <path d="M-24-22H24M-24-17H24M-24-12H24" stroke="#db6549"/>
+    <circle r="11" cx="7" cy="-13" fill="#ffe8a7"/>
+    <path d="M-24 2-10-14 4 3 16-9 24 2V19H-24Z" fill="#812e32"/>
+    <path d="M-10-14-17-6-10-10-11-2-7-7-3-5ZM16-9 10-3 16-5 21-2Z" fill="#fff1c5"/>
+    <path d="M-24 14Q-12 11-2 13T24 7V22H-24Z" fill="#ffcc82"/>
+    <path d="M-24 19-17 8-21 9-14-4-8 8-11 7-5 18-12 17V22H-24ZM-3 22 3 10 8 22ZM8 22 17 4 22 15 19 15 24 22Z" fill="#3d2731"/>
+    <path d="M-25-32H25V23H-25ZM-22 28H-6M6 28H22" stroke="#ffedbd"/>
+    <path d="M0 24 3 28 0 32-3 28Z" fill="#ffedbd"/>
+    <g stroke="#1d2724" stroke-width="1.8" opacity=".89">
+      <circle cx="29" cy="-17" r="18"/><circle cx="29" cy="-17" r="14"/>
+      <path d="M-12-22Q-2-16 15-21M-12-18Q-2-12 15-17M-12-14Q-2-8 15-13"/>
+    </g>
+  </g>
+  <!-- Postcard -->
+  <g transform="translate(360 48) rotate(8)" stroke="#292e27" stroke-width="1.5">
+    <rect x="-52" y="-34" width="104" height="68" rx="1" fill="#fff2cf"/>
+    <g transform="rotate(-15)" stroke-width="1.5">
+      <rect x="-52" y="-34" width="104" height="68" rx="1" fill="#ffebc0"/>
+      <path d="M-46-28H46V23H-46Z" fill="#77cece"/>
+      <circle cx="-23" cy="-10" r="12" fill="#fff3b4" stroke="none"/>
+      <path d="M-46 5Q-18 0 3 7L46-3V23H-46Z" fill="#126387" stroke="none"/>
+      <path d="M-46 10 5 8M-37 13H-1M-16 18H3M-32 18H-23" stroke="#d1f6e2"/>
+      <path d="M-5 23 4 12 17 9 28-2 46-7V23Z" fill="#17614e"/>
+      <path d="M12 10 17-16H25L30 7Z" fill="#fff9d2"/>
+      <path d="M15-6 14-1H28L27-6Z" fill="#c64122" stroke="none"/>
+      <path d="M12-14H30M17-15V-21H25V-15" fill="#ffca55" stroke-width="2.2"/>
+      <path d="M13-21 21-26 29-21Z" fill="#c64122"/>
+      <path d="M-41-15Q-37-17-34-14Q-31-17-27-16M-23-20Q-20-21-18-19Q-16-22-12-21M-46-28H46V23H-46Z"/>
+      <path d="M-14 28H14" stroke="#b47640"/>
+    </g>
+  </g>
+  <!-- Banknote -->
+  <g transform="translate(504 47) rotate(-7)" stroke="#143530" stroke-width="1.45">
+    <rect x="-57" y="-30" width="114" height="60" transform="rotate(13)" fill="#84c99f"/>
+    <rect x="-57" y="-30" width="114" height="60" fill="#daf5b7"/>
+    <path d="M-53-26H53V26H-53Z" fill="#6ebaa4"/>
+    <path d="M-53-26H53V26H-53Z" fill="url(#waves)"/>
+    <path d="M-40-21H40Q40-13 48-13V13Q40 13 40 21H-40Q-40 13-48 13V-13Q-40-13-40-21Z" stroke="#e2f6b1" stroke-width="2"/>
+    <ellipse rx="22" ry="25" fill="#17534e"/>
+    <ellipse rx="18" ry="22" stroke="#bdedba" stroke-width="1.2"/>
+    <ellipse rx="15" ry="19" stroke="#e6f6ad" fill="url(#waves)"/>
+    <use href="#leaf" transform="scale(.54)" fill="#f9dc8b"/>
+    <g stroke="#103733" fill="#ddedab">
+      <circle cx="-37" r="10"/><circle cx="37" r="10"/>
+      <path d="M-52-20H-46M-49-23V-17M46 20H52M49 17V23M-40 0H-34M-37-3V3M40 0H34M37-3V3"/>
+    </g>
+    <path d="M-47 26H-31M31-26H47" stroke="#fcf5b2"/>
+  </g>
+  <!-- Computer -->
+  <g transform="translate(648 48)" stroke="#332719" stroke-width="2">
+    <path d="M-30 26V-30L-14-42H31L38-37V16L22 26Z" fill="#b69d79"/>
+    <path d="M-31-33-14-42H31L20-33Z" fill="#fff4cf"/>
+    <rect x="-32" y="-33" width="55" height="61" rx="4" fill="#e8cfa2"/>
+    <rect x="-26" y="-27" width="42" height="32" rx="5" fill="#7b6853"/>
+    <rect x="-24" y="-25" width="38" height="28" rx="4" fill="#142f2e"/>
+    <path d="M-18-16-14-12-18-8M-10-7H-3" stroke="#69e49d"/>
+    <path d="M-23 12H-19V16H-23Z" fill="#e96235" stroke-width="1"/>
+    <path d="M-4 14H14M28-22V-8M32-25V-11M-30 23H22"/>
+    <path d="M-36 28H17L26 40H-46Z" fill="#fff0c7"/>
+    <path d="M-46 40H26V43H-46Z" fill="#bca688"/>
+    <path d="M-35 30H16L21 38H-41Z" fill="url(#keys)" stroke-width="1"/>
+    <path d="M-17 36H-3M38 25Q54 17 43 12L37 11" stroke="#cdb993" stroke-width="2.6"/>
+    <path d="M33 27Q37 20 43 28L46 35Q45 39 36 39L32 33Z" fill="#efd2a2"/>
+    <path d="M35 30 41 29" stroke-width="1.4"/>
+  </g>
+  <!-- Clothbound volume -->
+  <g transform="translate(792 48) rotate(9)" stroke="#3d1d19" stroke-width="2">
+    <path d="M-32-28Q-32-35-24-35L25-42 33-33 34 28-20 41Q-32 40-32 33Z" fill="#832a30"/>
+    <path d="M-28-28Q-29-33-23-33L24-39 29-33-21-24Z" fill="#ffe8b4"/>
+    <path d="M-22-24 32-34V29L-22 40Z" fill="#be4634"/>
+    <path d="M-17-19 27-27V24L-17 33Z" stroke="#f6c675" stroke-width="1.4"/>
+    <path d="M-12-15 23-22V20L-12 27Z" stroke="#f6c675" stroke-width=".9"/>
+    <path d="M-2 35V45L4 40 10 44V33" fill="#f6c675"/>
+    <path d="M-32-28Q-31-23-22-24M-31 29Q-29 33-22 32M-31 23Q-29 27-22 26M-31-17Q-29-13-22-14M-31-11Q-29-7-22-8" stroke="#f6c675"/>
+    <path d="M5-11 16 1 5 17-6 5Z" fill="#6b2e29" stroke="#ffdd85"/>
+    <use href="#star" x="5" y="3" stroke="none"/>
+    <path d="M-1-11 11-14M-1 21 11 18" stroke="#ffdd85"/>
+  </g>
+</svg>

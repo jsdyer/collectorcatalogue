@@ -1,5 +1,5 @@
 import { lookup } from "./numista.mjs";
-import { validate, merge, entryCount, inventorySummary } from "./model.mjs";
+import { validate, merge, entryCount, inventorySummary, shelfView, shelfTypes } from "./model.mjs?v=shelf";
 const $ = (id) => document.getElementById(id),
   form = $("entry"),
   key = "coolcode.collectorcatalogue.v1",
@@ -17,7 +17,7 @@ function reset() {
   $("action").textContent = "Add something";
   $("submit").textContent = "Save entry";
 }
-function save(next) {
+function save(next, resetView = false) {
   if (locked)
     throw Error("Your saved catalogue could not be opened. No changes made.");
   if (localStorage.getItem(key) !== raw)
@@ -26,26 +26,46 @@ function save(next) {
   localStorage.setItem(key, json);
   raw = json;
   rows = next;
+  if (resetView || !rows.length) clearView();
+  updateTypes();
   render();
 }
 function say(text) {
   $("message").textContent = text;
 }
+const typeFilter = $("shelf-type");
+function updateTypes() {
+  const previous = typeFilter.value;
+  const options = shelfTypes(rows).map(({key, label}) => new Option(label, key));
+  typeFilter.replaceChildren(new Option("All types", ""), ...options);
+  typeFilter.value = options.some(o => o.value === previous) ? previous : "";
+  $("shelf-tools").hidden = !rows.length;
+}
+function clearView() {
+  $("find").value = typeFilter.value = "";
+  $("order").value = "catalogue";
+  $("unpriced").checked = false;
+}
 function render() {
   const { summary, totals } = inventorySummary(rows);
   $("summary").textContent = summary;
   $("totals").textContent = totals;
-  const term = $("find").value.trim().toLowerCase(),
-    matches = rows.filter((r) =>
-      [r.item, r.kind, r.year, r.note, r.link]
-        .join(" ")
-        .toLowerCase()
-        .includes(term),
-    );
+  const view = {
+    query: $("find").value, type: typeFilter.value,
+    order: $("order").value, unpriced: $("unpriced").checked,
+  };
+  const matches = shelfView(rows, view);
+  const filtered = Boolean(view.query.trim() || view.type || view.unpriced);
+  $("clear-view").hidden = !filtered && view.order === "catalogue";
+  $("selection").textContent = "";
+  if (filtered && matches.length) {
+    const subset = inventorySummary(matches);
+    $("selection").textContent = "Showing " + subset.summary + " · " + subset.totals;
+  }
   $("empty").hidden = matches.length > 0;
   $("empty").textContent = rows.length
-    ? "No matches. Try another search."
-    : "Start with a coin from your pocket, a postcard or an old computer.";
+    ? "No matches. Try another search or reset the view."
+    : "Your shelves are empty. Save your first entry or merge a backup below.";
   $("list").replaceChildren(
     ...matches.map((r) => {
       let s = el("section", ""),
@@ -67,7 +87,7 @@ function render() {
       );
       if (r.link) {
         const n = /^https:\/\/en\.numista\.com\/(\d+)\/?$/.exec(r.link);
-        let a = el("a", n ? "Numista N#" + n[1] + " ↗" : "Open reference ↗");
+        let a = el("a", n ? "Numista N#" + n[1] : "Open reference");
         a.href = r.link;
         a.rel = "noreferrer";
         a.target = "_blank";
@@ -80,7 +100,8 @@ function render() {
           if (k !== "id") form.elements.namedItem(k).value = v;
         $("action").textContent = "Edit entry";
         $("submit").textContent = "Save changes";
-        form.querySelector("input").focus();
+        form.elements.namedItem("item").focus();
+        if (!$("coin-search").open) $("action").scrollIntoView({ block: "start" });
         say("");
       };
       d.onclick = () => {
@@ -125,11 +146,12 @@ form.onsubmit = (e) => {
       id: edit || crypto.randomUUID(),
     };
     const next = edit ? rows.map((x) => (x.id === edit ? r : x)) : [r, ...rows];
-    $("find").value = "";
-    save(validate({ version: 1, entries: next }));
+    const validated = validate({ version: 1, entries: next });
+    save(validated, true);
     reset();
     say("Saved in this browser.");
-    $("summary").scrollIntoView({ block: "center" });
+    $("shelves").focus();
+    $("shelves").scrollIntoView({ block: "start" });
   } catch (err) {
     say(err.message);
   }
@@ -139,6 +161,19 @@ $("cancel").onclick = () => {
   say("");
 };
 $("find").oninput = render;
+for (const id of ["shelf-type", "unpriced", "order"]) $(id).onchange = render;
+$("clear-view").onclick = () => {
+  clearView();
+  render();
+  $("find").focus();
+};
+for (const button of $("tray").querySelectorAll("button")) {
+  button.onclick = () => {
+    form.elements.namedItem("kind").value = button.value;
+    form.elements.namedItem("item").focus();
+    if (!$("coin-search").open) $("action").scrollIntoView({ block: "start" });
+  };
+}
 $("backup").onclick = () => {
   if (locked) return;
   const url = URL.createObjectURL(
@@ -166,4 +201,5 @@ $("merge").onclick = async () => {
     $("transfer").textContent = "Import stopped. " + err.message;
   }
 };
+updateTypes();
 render();

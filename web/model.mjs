@@ -104,3 +104,29 @@ export function inventorySummary(rows) {
     totals: costs.join(" · ") || "No purchase costs recorded.",
   };
 }
+
+// Group case variants without rewriting anyone's saved labels or backup.
+export function shelfTypes(rows) {
+  const types = new Map();
+  for (const {kind} of rows) {
+    const key = kind.toLowerCase();
+    if (key && !types.has(key)) types.set(key,kind);
+  }
+  return Array.from(types, ([key,label]) => ({key,label}))
+    .sort((a,b) => a.label.localeCompare(b.label, "en-CA"));
+}
+
+export function shelfView(rows, {query = "", type = "", unpriced = false, order = ""}) {
+  const term = query.trim().toLowerCase();
+  const matches = rows.filter((r) =>
+    (!unpriced || r.cost === "") &&
+    (!type || type === r.kind.toLowerCase()) &&
+    (!term || [r.item, r.kind, r.year, r.note, r.link].join(" ").toLowerCase().includes(term)),
+  );
+  if (order === "name") {
+    const collator = new Intl.Collator("en-CA", {numeric:true, sensitivity:"base"});
+    matches.sort((a,b) => collator.compare(a.item,b.item));
+  }
+  if (order === "quantity") matches.sort((a,b) => Number(b.qty)-Number(a.qty));
+  return matches;
+}

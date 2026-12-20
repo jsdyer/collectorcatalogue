@@ -6,35 +6,72 @@
   <meta name="description" content="{{DESCRIPTION}}">
   <title>Keep a personal coin, stamp and collectible inventory · CoolCode</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./album.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
   <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
+  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions</a></header>
   <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-<noscript>Enable JavaScript to use the interactive controls.</noscript>
-
-<div class="grid"><article><h2>My shelves</h2><p id="summary" class="big"></p><div id="totals"></div><p class="note">Totals are purchase costs by currency. Leave an unknown cost blank. Each price covers the whole entry.</p>
-<label>Search by name, year, type, place or notes<input type="search" id="find"></label><p id="empty">Start with something you own. Try a coin from your pocket, a postcard or an old computer.</p><div id="list"></div></article>
-<aside><h2 id="action">Add something</h2>
+    <div class="cover">
+      <h1>{{TITLE}}</h1>
+      <p class="intro">Record the story of each find and what you paid. Your collection stays in this browser.</p>
+      <div id="tray" role="group" aria-labelledby="choose">
+        <strong id="choose">Choose a type or enter your own below</strong>
+        <button type="button" value="Coin">Coin</button>
+        <button type="button" value="Stamp">Stamp</button>
+        <button type="button" value="Postcard">Postcard</button>
+        <button type="button" value="Banknote">Banknote</button>
+        <button type="button" value="Computer">Computer</button>
+        <button type="button" value="Book">Book</button>
+      </div>
+    </div>
+    <nav class="ribbon" aria-label="Catalogue">
+      <a href="#action">Entry form</a>
+      <a href="#shelves">My shelves</a>
+      <a href="#copy">Backups</a>
+    </nav>
+    <noscript>Enable JavaScript to use the interactive controls.</noscript>
+    <div class="grid">
+    <aside aria-labelledby="action"><h2 id="action" tabindex="-1">Add something</h2>
 <details id="coin-search"><summary>Find a coin on Numista</summary>
 <p>Search by country, value and year. Open a match to check the design. You can attach its catalogue number to your entry.</p>
 <p class="note">A search sends your words. Opening specifications uses one more request for that number and loads any credited, openly licensed photos from Numista. Previews expire after 15 minutes or at midnight UTC. Lookups go through CoolCode to <a href="https://en.numista.com/" rel="noreferrer">Numista</a> for this lookup. Your shelf, costs and notes stay in this browser. Results are temporary. Your backup keeps the reference link you choose.</p>
 <form id="lookup"><label>Coin to look up<input type="search" required minlength="2" maxlength="70" autocomplete="off" placeholder="Canada 25 cents 1991"></label><button>Search Numista</button></form>
 <p id="notice" role="status"></p><ul id="matches"></ul></details>
-<form id="entry">
-<label>Name<input name="item" required maxlength="160" placeholder="1991 Canadian quarter"></label>
-<div class="row"><label>Type<input name="kind" list="kinds" maxlength="50" placeholder="Coin"></label><datalist id="kinds"><option>Coin</option><option>Stamp</option><option>Postcard</option><option>Banknote</option><option>Computer</option><option>Book</option></datalist><label>Year or era<input name="year" maxlength="50" placeholder="Around 1900"></label></div>
+<form id="entry" autocomplete="off">
+<label>Name<input name="item" autocomplete="off" required maxlength="160" placeholder="1991 Canadian quarter"></label>
+<div class="row"><label>Type<input name="kind" list="kinds" maxlength="50" placeholder="e.g. Coin"></label><datalist id="kinds"><option>Coin</option><option>Stamp</option><option>Postcard</option><option>Banknote</option><option>Computer</option><option>Book</option></datalist><label>Year or era<input name="year" maxlength="50" placeholder="Around 1900"></label></div>
 <div class="row"><label>Quantity<input name="qty" type="number" min="1" max="1000000" required value="1"></label><label>Paid for this lot<input name="cost" type="number" min="0" max="100000000" step=".01" placeholder="Optional"></label><label>Currency code<input name="currency" required pattern="[A-Za-z]{3}" maxlength="3" value="CAD"></label></div>
 <label>Condition, location and story<textarea name="note" rows="3" maxlength="3000" placeholder="Found in change in Halifax. Top shelf, tray 2."></textarea></label>
 <label>Reference link, optional<input name="link" type="url" maxlength="800" placeholder="https://"></label>
 <p class="row"><button class="primary" id="submit">Save entry</button><button type="button" id="cancel">Clear form</button></p></form>
-<p id="message" role="status"></p><p class="note">Entries stay in this browser on this device. Other people using the same browser profile may see them. Avoid sensitive details. Clearing site data can erase the catalogue.</p></aside></div>
-<section class="tint"><h2>Keep a copy</h2><p>Download a private backup for another browser or for safekeeping. Import adds new entries, skips identical copies and keeps both versions if an entry changed. Review the file before sharing.</p><button id="backup">Download JSON backup</button><label>Choose a backup to merge<input type="file" accept=".json,application/json" id="file"></label><button id="merge">Merge backup</button><p role="status" id="transfer"></p></section>
+<p id="message" role="status"></p><p class="note">Entries stay in this browser on this device. Other people using the same browser profile may see them. Avoid sensitive details. Clearing site data can erase the catalogue.</p></aside>
+<article aria-labelledby="shelves">
+<h2 id="shelves" tabindex="-1">My shelves</h2>
+<p id="summary" class="big"></p>
+<div id="totals"></div>
+<p class="note">Purchase costs cover whole lots. Totals keep currencies separate and exclude unknown costs.</p>
+<label>Search by name, year, type, place or notes<input type="search" id="find" placeholder="Search your collection" autocomplete="off"></label>
+<div id="shelf-tools" hidden>
+  <div class="row">
+    <label>Show type<select id="shelf-type"><option value="">All types</option></select></label>
+    <label>Sort by<select id="order"><option value="catalogue">Catalogue order</option><option value="name">Name A–Z</option><option value="quantity">Most items</option></select></label>
+  </div>
+  <div class="row shelf-actions">
+    <label><input type="checkbox" id="unpriced">Missing price only</label>
+    <button type="button" id="clear-view" hidden>Reset view</button>
+  </div>
+</div>
+<div id="selection" role="status"></div>
+<p id="empty">Start with something you own. Try a coin from your pocket, a postcard or an old computer.</p>
+<div id="list"></div>
+<a class="return" href="#action">Back to entry form ↑</a>
+</article>
+</div>
+{{COMMITMENTS}}
+<section class="tint"><h2 id="copy" tabindex="-1">Keep a copy</h2><p>Download a private backup for another browser or for safekeeping. Import adds new entries, skips identical copies and keeps both versions if an entry changed. Review the file before sharing.</p><button id="backup">Download JSON backup</button><label>Choose a backup to merge<input type="file" accept=".json,application/json" id="file"></label><button id="merge">Merge backup</button><p role="status" id="transfer"></p></section>
 <p><a href="/mintmarks/">Look up Canadian coins</a> · <a href="/stampshelf/">Visit the 1892 stamp shop</a> · <a href="/retrocomputerstore/">Browse original computer prices</a></p>
 <!-- common-use-links -->
 <footer>By Jeffrey Dyer · {{ISSUE_LINK}} · <a href="/datadrawer/">Explore Data Drawer</a></footer></main></body></html>

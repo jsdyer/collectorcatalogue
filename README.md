@@ -6,6 +6,12 @@
 Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local.
 <!-- /coolcode:guide -->
 
+## Using the album
+
+Pick an illustrated object to fill the type on the current entry, or type your own. You can still add, edit and search any item. Under My shelves, combine a type with a search term or select Missing price only. A purchase cost of zero counts as a known price. The top totals cover the entire collection. Filtered totals below the controls cover only matching lots, with each currency shown separately.
+
+Name and quantity sorting change the view for this visit. Reset view restores catalogue order. Every JSON backup includes the full collection regardless of filters and keeps the existing version 1 format.
+
 ## Expand or customize
 
 Type any category or add suggestions to the kinds list in web/index.html. The version 1 schema and merge rules live in web/model.mjs. Keep old backups readable when adding fields. The browser keeps plain local storage shared by this origin. Download backups before clearing it. A matching ID with changed contents gets a new ID on merge. The tool never fetches reference links automatically. The optional incoming link from Mint Marks contains only a coin label. The optional lookup uses the same uncached Worker endpoint, NUMISTA_API_KEY secret and shared quota as Mint Marks. No additional secret belongs here. Only the chosen N# URL enters the form. No returned descriptions, images or prices enter storage or backups. Search manually on Numista if the allowance runs out.

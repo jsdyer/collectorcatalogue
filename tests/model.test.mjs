@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validate, merge, totals, entryCount, inventorySummary } from "../web/model.mjs";
+import { validate, merge, totals, entryCount, inventorySummary, shelfTypes, shelfView } from "../web/model.mjs";
 const a = {
   id: "a",
   kind: "Bottle cap",
@@ -46,4 +46,26 @@ test("quantities, lots, zero costs and missing prices count independently", () =
   assert.deepEqual(inventorySummary([a, pennies, { ...pennies, qty: "1" }]), {
     summary: "6 items · 3 entries", totals: "CAD 1.20 · 2 entries without a price",
   });
+});
+
+test("type, keyword and missing-price filters preserve known zeroes and custom types", () => {
+  const free = { ...a, kind: "bottle cap", cost: "0.00" };
+  const unknown = { ...a, note: "Halifax", cost: "" };
+  const book = { ...a, item: "Album", kind: "Book", cost: "" };
+  const rows = [a, free, unknown, book];
+  assert.deepEqual(shelfTypes(rows).map(t => t.key), ["book", "bottle cap"]);
+  assert.deepEqual(shelfView(rows, {type:"bottle cap", unpriced:true}), [unknown]);
+  assert.deepEqual(shelfView(rows, {query:"  HALIFAX ", unpriced:true}), [unknown]);
+  assert.deepEqual(shelfView(rows, {type:"book", query:"Ocean"}), []);
+  assert.deepEqual(shelfView(rows, {unpriced:true}), [unknown, book]);
+});
+
+test("shelf sort is numeric, stable and leaves backup order untouched", () => {
+  const first = { ...a, qty: "3", item: "Lot 10" };
+  const second = { ...a, qty: "12", item: "Lot 2" };
+  const rows = [first, second];
+  for (const order of ["quantity", "name"]) {
+    assert.deepEqual(shelfView(rows, {order}), [second, first]);
+  }
+  assert.deepEqual(rows, [first, second]);
 });

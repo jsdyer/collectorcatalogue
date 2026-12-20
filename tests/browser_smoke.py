@@ -24,6 +24,9 @@ with sync_playwright() as pw:
         )
         p.goto(base)
         assert p.inner_text("#summary") == "0 items · 0 entries"
+        p.locator('#tray [value="Coin"]').press("Enter")
+        assert p.input_value("[name=kind]") == "Coin"
+        assert p.locator("[name=item]").evaluate("n => n === document.activeElement")
         p.fill("[name=item]", "1967 penny")
         p.fill("[name=qty]", "3")
         p.click("#submit")
@@ -92,6 +95,19 @@ with sync_playwright() as pw:
         p.click("#merge")
         p.wait_for_function("document.querySelector('#transfer').textContent.includes('1 entry added')")
         assert p.inner_text("#summary") == "4 items · 2 entries"
+        p.select_option("#order", "quantity")
+        assert p.locator("#list h3").first.inner_text() == "1967 penny"
+        p.select_option("#shelf-type", "coin")
+        p.check("#unpriced")
+        assert p.inner_text("#selection") == "Showing 3 items · 1 entry · 1 entry without a price"
+        p.fill("#find", "quarter")
+        assert p.is_visible("#empty")
+        p.uncheck("#unpriced")
+        assert "CAD 1.25" in p.inner_text("#selection")
+        p.click("#clear-view")
+        assert p.locator("#list h3").count() == 2
+        assert p.input_value("#order") == "catalogue" and not p.input_value("#shelf-type")
+        assert p.locator("#find").evaluate("n => n === document.activeElement")
         assert p.inner_text("#totals") == "CAD 1.25 · 1 entry without a price"
         p.set_input_files("#file", dl.value.path())
         p.click("#merge")
