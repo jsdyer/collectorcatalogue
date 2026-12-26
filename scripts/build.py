@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -18,7 +20,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
-    if not isinstance(tool, dict) or set(tool) != required:
+    if not isinstance(tool, dict) or not required <= set(tool) <= required | {"use_cases"}:
         raise ValueError("tool.json has missing or unknown fields")
     for key in required - {"tags", "data_info"}:
         if not isinstance(tool[key], str) or not tool[key].strip():
@@ -96,6 +98,20 @@ def render_page(page, tool, asset_prefix):
     return add_search_metadata(page, tool, category="LifestyleApplication")
 
 
+def build_stampshelf(stage):
+    """Publish the nested project, keeping its original metrics ID."""
+    source = ROOT / "merged" / "stampshelf"
+    subprocess.run([sys.executable, "scripts/build.py"], cwd=source, check=True)
+    target = stage / "stampshelf"
+    shutil.copytree(source / "dist", target, ignore=shutil.ignore_patterns(".nojekyll"))
+    page = target / "index.html"
+    text = page.read_text(encoding="utf-8")
+    text = text.replace("https://coolcode.ca/stampshelf/", "https://coolcode.ca/collectorcatalogue/stampshelf/")
+    text = text.replace("https://github.com/jsdyer/stampshelf", "https://github.com/jsdyer/collectorcatalogue/tree/main/merged/stampshelf")
+    text = text.replace("/report/?tool=stampshelf", "/report/?tool=collectorcatalogue")
+    page.write_text(text, encoding="utf-8")
+
+
 def build(root=ROOT):
     tool = metadata(root)
     output = root / "dist"
@@ -128,6 +144,8 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
+        if root == ROOT:
+            build_stampshelf(stage)
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()

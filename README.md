@@ -3,8 +3,16 @@
 [Open Collector Catalogue](https://coolcode.ca/collectorcatalogue/) · By Jeffrey Dyer
 
 <!-- coolcode:guide -->
+Open the 1892 dollar challenge. Spend exactly $1 on at least three of the 22 packets in a London, Ontario stamp advertisement. Check the original scan or return to record a stamp you own. The imaginary order never enters your catalogue.
+
 Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local.
 <!-- /coolcode:guide -->
+
+## The 1892 dollar challenge
+
+[Open Stamp Shelf](https://coolcode.ca/collectorcatalogue/stampshelf/). Use **Record a stamp you own** to open a blank form with the Stamp type selected. No packet details or game prices are copied. Keep the dealer’s numbers, advertised quantities and integer cents in the nested model in sync with page 2 of the linked January 1892 scan.
+
+The source, tests and edition notes are in [merged/stampshelf](merged/stampshelf/). [Original revision 926b652610](https://github.com/jsdyer/stampshelf/tree/926b652610711bf73dfbeead9e5970f79bcd4d6f). The parent build publishes the nested app under `/collectorcatalogue/stampshelf/` with the original `stampshelf` visit counter. Run `node --test tests/*.test.mjs` in each directory and `python3 -m unittest discover -s tests` in the nested directory. After the parent build, run `python3 tests/browser_smoke.py` from the root and `python3 tests/browser_smoke.py` from the nested directory.
 
 ## Using the album
 

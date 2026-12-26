@@ -112,12 +112,15 @@ h1 {
 .ribbon {
   display: flex;
   justify-content: center;
-  gap: clamp(1rem, 6vw, 4rem);
+  flex-wrap: wrap;
+  gap: 0 clamp(.8rem, 4vw, 3rem);
   font-size: .95rem;
   font-weight: 650;
 }
 .ribbon a { padding-block: .85rem; }
-.ribbon a:hover { color: var(--gold); }
+#stamp-challenge, .ribbon a:hover { color: var(--gold); }
+#stamp-challenge { text-underline-offset: .22rem; text-decoration-style: dotted; }
+#stamp-challenge:hover { text-decoration-style: solid; }
 .grid {
   margin-top: 0;
   align-items: stretch;
@@ -223,6 +226,7 @@ footer a:focus-visible, main > p a:focus-visible { outline-color: var(--gold); }
   #choose { font-size: .65rem; letter-spacing: .04em; gap: .2rem; }
   .ribbon { font-size: .875rem; }
   .ribbon a { padding: .72rem .15rem; }
+  #stamp-challenge { flex-basis: 100%; text-align: center; padding-top: .12rem; }
   .grid h2 { margin-bottom: .5rem; }
   #coin-search { margin-block: .5rem; padding: .65rem; }
   .tint { padding: 1rem; }

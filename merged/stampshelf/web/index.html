@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-CA" data-theme="forest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>Shop a Canadian stamp price list from 1892 · CoolCode</title>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
+  <main id="main">
+    <a class="album-link" href="../">← Collector Catalogue</a>
+    <h1>{{TITLE}}</h1>
+    <p class="intro">{{DESCRIPTION}}</p>
+    {{COMMITMENTS}}
+<noscript>Enable JavaScript to use the interactive controls.</noscript>
+
+<div class="grid"><article><div class="mast">LONDON, ONTARIO &nbsp; ✦ &nbsp; WINTER 1891–92</div><h2>What could you buy for a dollar?</h2><p>Try to spend exactly your budget on at least three different packets. The numbers match the original advertisement. Your real collection stays separate.</p>
+<div class="row"><label>Your budget in 1892 dollars<input id="budget" type="number" min=".01" step=".01" max="10000" value="1"></label><button id="dime">Try a dime</button><button id="dollar">Try $1</button><button id="ten">Try $10</button></div>
+<div id="bill"><output id="balance" role="status"></output><progress id="meter" max="100" value="0" aria-label="Budget used"></progress></div>
+<div class="row"><label>Find a packet<input id="filter" type="search" placeholder="Canada, Cuba, revenue…"></label><label>Arrange by<select id="order"><option value="id">Dealer number</option><option value="cost">Lowest price</option><option value="unit">Cost per variety</option><option value="size">Most varieties</option></select></label><label><input type="checkbox" id="fits"> Within what’s left</label></div>
+<p id="count"></p><div id="packets"></div></article>
+<div><aside><h2>Your order</h2><ul id="cart"></ul><p id="total"></p><button id="clear">Start over</button><p class="note">One of each packet. Postage is excluded. The dealer charged extra postage on orders below $2. Two packets could contain some of the same varieties.</p></aside>
+<section class="tint"><h2>Look at packets 1 and 3</h2><p>Ten cents bought a Canadian assortment with a postcard. The $2.50 packet included provincial material from places such as Nova Scotia and Prince Edward Island. It cost 25 times as much, although it listed fewer than three times as many varieties.</p><p>Revenue stamps recorded payment of a tax or fee. Postage stamps paid for mail delivery. The dealer sold both.</p><a href="https://www.rpsc.org/CP_scans/Canadian%20Philatelist%2C%20Vol.%201.%20No.%206%2C%20January%2C%201892.pdf#page=2">Read L. M. Staebler’s original advertisement ↗</a><p class="note">The Canadian Philatelist, January 1892, scan page 2, Royal Philatelic Society of Canada. These are advertised prices in period dollars. The packet symbols are original illustrations. No orders are placed.</p></section>
+<aside><h2>Follow the mail</h2><p><a href="/postmarkplaces/">Find a historic Canadian post office</a></p><p><a id="record-stamp" href="../?kind=Stamp">Record a stamp you own</a></p><p><a href="/mintmarks/">Compare Canadian coins</a></p><p>Your imaginary order stays in this tab until you reload.</p></aside></div></div>
+<!-- common-use-links -->
+<footer>By Jeffrey Dyer · {{ISSUE_LINK}} · <a href="/datadrawer/">Explore Data Drawer</a></footer></main></body></html>

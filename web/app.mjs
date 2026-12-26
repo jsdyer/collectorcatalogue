@@ -201,5 +201,10 @@ $("merge").onclick = async () => {
     $("transfer").textContent = "Import stopped. " + err.message;
   }
 };
+// Leave a draft entry intact while playing. No form values cross into the game.
+$("stamp-challenge").addEventListener("click", (event) => {
+  const draft = [...form.elements].some(field => field.value !== field.defaultValue && field.defaultValue !== undefined);
+  event.currentTarget.target = draft ? "_blank" : "_self";
+});
 updateTypes();
 render();

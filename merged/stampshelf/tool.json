@@ -1,0 +1,23 @@
+{
+  "id": "stampshelf",
+  "title": "Stamp Shelf",
+  "description": "Spend an imaginary dollar at a London, Ontario stamp dealer in the winter of 1891–92. Build an order from the original advertised packets.",
+  "category": "explorers",
+  "tags": [
+    "philately",
+    "stamps",
+    "postal history",
+    "Canadian Philatelist",
+    "collectibles",
+    "1892"
+  ],
+  "icon": "mail",
+  "url": "/stampshelf/",
+  "source": "https://github.com/jsdyer/stampshelf",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Selected advertised packet prices from page two of the January 1892 Canadian Philatelist."
+  }
+}

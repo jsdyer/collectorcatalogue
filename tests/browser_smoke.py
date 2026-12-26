@@ -122,5 +122,29 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors
         p.screenshot(path=shots / f"{width}.png")
+        inventory = p.evaluate("JSON.stringify(localStorage)")
+        p.click("#stamp-challenge")
+        p.wait_for_selector("#packets button")
+        assert p.url == base + "stampshelf/"
+        assert p.locator("body").get_attribute("data-tool-id") == "stampshelf"
+        assert p.locator("#packets button").count() == 22
+        assert p.locator('a[href*="rpsc.org"]').get_attribute('href').endswith('#page=2')
+        for number in (1, 2, 16, 6, 20, 9):
+            p.click("#p" + str(number))
+        assert "solved" in p.inner_text("#balance")
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert p.evaluate("JSON.stringify(localStorage)") == inventory
+        p.click("#record-stamp")
+        p.wait_for_function("document.querySelector('[name=kind]')?.value === 'Stamp'")
+        assert not p.input_value("[name=item]") and not p.input_value("[name=cost]")
+        assert p.evaluate("JSON.stringify(localStorage)") == inventory
+        assert p.inner_text("#summary") == "4 items · 2 entries"
+        p.fill("[name=item]", "Unsaved draft")
+        with p.context.expect_page(timeout=5000) as game:
+            p.click("#stamp-challenge")
+        assert game.value.url == base + "stampshelf/"
+        game.value.close()
+        assert p.input_value("[name=item]") == "Unsaved draft"
+        assert not errors, errors
     b.close()
 server.shutdown()
