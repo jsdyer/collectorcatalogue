@@ -1,3 +1,4 @@
+import {start, quote} from "./duel.mjs";
 import { packets, choose, bill } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
   money = (n) => "$" + (n / 100).toFixed(2),
@@ -12,19 +13,21 @@ function toggle(id) {
   show();
   ($("p" + id) || $("fits")).focus({ preventScroll: true });
 }
-function show() {
-  const budget =
-    $("budget").checkValidity() && $("budget").value
+function readBudget() {
+  return $("budget").checkValidity() && $("budget").value
       ? Math.round(+$("budget").value * 100)
       : null;
+}
+function show() {
+  const budget = readBudget();
   const cart = packets.filter((p) => selected.has(p.id)),
     { total, n } = bill(cart),
     left = budget - total;
+  quote(cart, budget);
   $("balance").textContent =
     budget === null
       ? "Enter a positive budget in dollars and cents."
-      : money(total) +
-        " spent · " +
+      : money(total) + " · " + n + " listed · " +
         (left < 0 ? money(-left) + " over budget" : money(left) + " left") +
         (left === 0 && cart.length >= 3 ? " · You solved it!" : "");
   $("meter").max = budget || 1;
@@ -99,3 +102,25 @@ $("clear").onclick = () => {
   show();
 };
 show();
+
+let snapshot;
+function load(ids, cap) {
+  selected.clear();
+  for (const id of ids) selected.add(id);
+  $("budget").value=cap;
+  $("filter").value="";
+  $("fits").checked=false;
+  show();
+}
+function replaceCart(ids, cap) {
+  snapshot={ids:[...selected],budget:$("budget").value};
+  $("undo").hidden=false;
+  load(ids,cap/100);
+}
+function undo() {
+  if (!snapshot) return;
+  load(snapshot.ids,snapshot.budget);
+  snapshot=null;
+  $("undo").hidden=true;
+}
+start({replaceCart,undo,budget:readBudget});

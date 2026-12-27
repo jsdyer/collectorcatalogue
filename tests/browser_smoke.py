@@ -128,7 +128,9 @@ with sync_playwright() as pw:
         assert p.url == base + "stampshelf/"
         assert p.locator("body").get_attribute("data-tool-id") == "stampshelf"
         assert p.locator("#packets button").count() == 22
-        assert p.locator('a[href*="rpsc.org"]').get_attribute('href').endswith('#page=2')
+        for month in ("January", "March"):
+            scan = p.locator(f'a[href*="rpsc.org"][href*="{month}"]')
+            assert scan.get_attribute('href').endswith('#page=2')
         for number in (1, 2, 16, 6, 20, 9):
             p.click("#p" + str(number))
         assert "solved" in p.inner_text("#balance")

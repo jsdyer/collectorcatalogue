@@ -1,7 +1,7 @@
 {
   "id": "stampshelf",
   "title": "Stamp Shelf",
-  "description": "Spend an imaginary dollar at a London, Ontario stamp dealer in the winter of 1891–92. Build an order from the original advertised packets.",
+  "description": "Pick an envelope, then build your own order at a London, Ontario stamp shop in 1892.",
   "category": "explorers",
   "tags": [
     "philately",
@@ -18,6 +18,6 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "Selected advertised packet prices from page two of the January 1892 Canadian Philatelist."
+    "detail": "L. M. Staebler’s January and March 1892 packet advertisements in The Canadian Philatelist, scan page 2 in each issue."
   }
 }

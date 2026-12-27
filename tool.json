@@ -1,7 +1,7 @@
 {
   "id": "collectorcatalogue",
   "title": "Collector Catalogue",
-  "description": "Catalogue collectibles, track purchase costs and look up coins on Numista. Try spending one imaginary dollar on a stamp dealer’s 1892 offers.",
+  "description": "Catalogue collectibles, track costs and look up coins on Numista. Pick a winning envelope in an 1892 stamp shop.",
   "category": "projects",
   "tags": [
     "inventory",
@@ -17,7 +17,9 @@
     "philately",
     "postal history",
     "Canadian Philatelist",
-    "1892"
+    "1892",
+    "packet puzzle",
+    "1892 dollar challenge"
   ],
   "icon": "list-ordered",
   "url": "/collectorcatalogue/",
@@ -26,7 +28,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Entries stay in your browser. Optional searches and previews contact Numista through CoolCode. Only a chosen reference link goes into your inventory. Stamp Shelf uses the January 1892 Canadian Philatelist, page 2. Imaginary purchases stay separate from the inventory."
+    "detail": "Entries stay in your browser. Optional searches and previews contact Numista through CoolCode. Only a chosen reference link goes into your inventory. Stamp Shelf uses the January and March 1892 Canadian Philatelist, page 2 of each issue. Imaginary purchases stay separate from the inventory."
   },
   "use_cases": [
     {

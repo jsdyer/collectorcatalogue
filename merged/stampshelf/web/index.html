@@ -5,27 +5,75 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
   <title>Shop a Canadian stamp price list from 1892 · CoolCode</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./post.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
   <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
+  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions</a></header>
   <main id="main">
     <a class="album-link" href="../">← Collector Catalogue</a>
     <h1>{{TITLE}}</h1>
     <p class="intro">{{DESCRIPTION}}</p>
     {{COMMITMENTS}}
-<noscript>Enable JavaScript to use the interactive controls.</noscript>
+<noscript>Enable JavaScript to play the envelope game and build an order. You can still check the <a href="https://www.rpsc.org/CP_scans/Canadian%20Philatelist%2C%20Vol.%201.%20No.%206%2C%20January%2C%201892.pdf#page=2">January</a> and <a href="https://www.rpsc.org/CP_scans/Canadian%20Philatelist%2C%20Vol.%201.%20No.%208%2C%20March%2C%201892.pdf#page=2">March</a> packet lists.</noscript>
 
-<div class="grid"><article><div class="mast">LONDON, ONTARIO &nbsp; ✦ &nbsp; WINTER 1891–92</div><h2>What could you buy for a dollar?</h2><p>Try to spend exactly your budget on at least three different packets. The numbers match the original advertisement. Your real collection stays separate.</p>
+<section id="duel" aria-labelledby="ask" hidden>
+  <div class="desk">
+    <div class="mast">L. M. STAEBLER &nbsp; ✦ &nbsp; LONDON, ONT.</div>
+    <div class="letters">
+      <button id="low" class="mail" type="button">
+        <span class="letter"><i class="lake" aria-hidden="true"></i><b></b><span></span></span>
+        <span class="ticker"></span><span class="ruler"><i></i></span>
+      </button>
+      <button id="high" class="mail" type="button">
+        <span class="letter"><i class="rails" aria-hidden="true"></i><b></b><span></span></span>
+        <span class="ticker"></span><span class="ruler"><i></i></span>
+      </button>
+    </div>
+    <p id="legend"></p>
+  </div>
+  <div class="play">
+    <label for="deal">Round <select id="deal"></select></label>
+    <h2 tabindex="-1" id="ask"></h2>
+    <p id="verdict" aria-live="polite"></p>
+    <div id="picks" class="actions"><button id="pick-low"></button><button id="pick-tie">Tie</button><button id="pick-high"></button></div>
+    <div id="opened" class="actions" hidden><button id="next">Next round →</button><button id="receipts">Order slips ↓</button></div>
+    <div class="links"><button id="try">Build an order ↓</button><button id="copy">Copy link</button></div>
+    <output id="notice" role="status"></output>
+    <input id="link" aria-label="Link to share" readonly hidden>
+  </div>
+  <div class="source">
+    <span><a id="ad" href="https://www.rpsc.org/CP_scans/Canadian%20Philatelist%2C%20Vol.%201.%20No.%206%2C%20January%2C%201892.pdf#page=2">January 1892 ad · p. 2</a> &nbsp; Before postage. Packets may overlap.</span>
+    <details><summary>How to play</summary>
+    <p>Choose the envelope with more advertised varieties, or pick a tie. The dealer’s packets can contain some of the same stamps. The total is the sum on the labels.</p>
+    <p>For each round we find the largest total at the exact budget and the largest total for less. An order must use at least three different packets, with each dealer number used once. Cheaper ties go to the lowest price. We show one example for each side.</p>
+    <p>These are imaginary purchases at January prices. Shipping and bonuses are excluded. The envelopes and stamps are original illustrations.</p></details>
+  </div>
+</section>
+<section id="slips" hidden>
+  <h2 id="slip-heading" tabindex="-1">Check the order slips</h2>
+  <p id="check"></p>
+  <div id="sides"></div>
+  <p>Open an order to try swapping packets. Your current order stays available under Undo.</p>
+  <button id="return">↑ Back to the envelopes</button>
+</section>
+
+<div class="grid" id="shop"><article><div class="mast">LONDON, ONTARIO &nbsp; ✦ &nbsp; WINTER 1891–92</div><h2 id="workbench" tabindex="-1">What could you buy for a dollar?</h2><p>Use at least three different packets from January’s ad. Spend every cent or keep some change and see how many varieties you can find. Your real collection stays separate.</p>
 <div class="row"><label>Your budget in 1892 dollars<input id="budget" type="number" min=".01" step=".01" max="10000" value="1"></label><button id="dime">Try a dime</button><button id="dollar">Try $1</button><button id="ten">Try $10</button></div>
+<p id="hint"></p><div class="actions" id="shop-tools"><button id="solve">Show best order</button><button id="undo" hidden>Undo</button><button id="see-cart">Your order ↓</button><button id="to-game">↑ Envelopes</button></div>
 <div id="bill"><output id="balance" role="status"></output><progress id="meter" max="100" value="0" aria-label="Budget used"></progress></div>
 <div class="row"><label>Find a packet<input id="filter" type="search" placeholder="Canada, Cuba, revenue…"></label><label>Arrange by<select id="order"><option value="id">Dealer number</option><option value="cost">Lowest price</option><option value="unit">Cost per variety</option><option value="size">Most varieties</option></select></label><label><input type="checkbox" id="fits"> Within what’s left</label></div>
 <p id="count"></p><div id="packets"></div></article>
-<div><aside><h2>Your order</h2><ul id="cart"></ul><p id="total"></p><button id="clear">Start over</button><p class="note">One of each packet. Postage is excluded. The dealer charged extra postage on orders below $2. Two packets could contain some of the same varieties.</p></aside>
-<section class="tint"><h2>Look at packets 1 and 3</h2><p>Ten cents bought a Canadian assortment with a postcard. The $2.50 packet included provincial material from places such as Nova Scotia and Prince Edward Island. It cost 25 times as much, although it listed fewer than three times as many varieties.</p><p>Revenue stamps recorded payment of a tax or fee. Postage stamps paid for mail delivery. The dealer sold both.</p><a href="https://www.rpsc.org/CP_scans/Canadian%20Philatelist%2C%20Vol.%201.%20No.%206%2C%20January%2C%201892.pdf#page=2">Read L. M. Staebler’s original advertisement ↗</a><p class="note">The Canadian Philatelist, January 1892, scan page 2, Royal Philatelic Society of Canada. These are advertised prices in period dollars. The packet symbols are original illustrations. No orders are placed.</p></section>
+<div><aside><h2 id="your-order" tabindex="-1">Your order</h2><ul id="cart"></ul><p id="total"></p><button id="clear">Start over</button> <button id="edit">↑ Edit order</button>
+<div id="another-month" hidden>
+<h3>Keep the numbers. Change the month.</h3>
+<p id="then"></p><div id="ledger"></div>
+<p class="note">By March, the same packet numbers often referred to different stamps. Compare the printed offers before postage.</p>
+<a href="https://www.rpsc.org/CP_scans/Canadian%20Philatelist%2C%20Vol.%201.%20No.%208%2C%20March%2C%201892.pdf#page=2">March 1892 ad · p. 2</a> · <a href="/field-notes/london-stamp-packet-2/">Follow packet No. 2</a>
+</div><p class="note">One of each packet. Postage is excluded. The dealer charged extra postage on orders below $2. Two packets could contain some of the same varieties.</p></aside>
+<section class="tint"><h2>Look at packets 1 and 3</h2><p>Ten cents bought a Canadian assortment with a postcard. The $2.50 packet included provincial material from places such as Nova Scotia and Prince Edward Island. It cost 25 times as much, although it listed fewer than three times as many varieties.</p><p>Revenue stamps recorded payment of a tax or fee. Postage stamps paid for mail delivery. The dealer sold both.</p><a href="#ad">Check the January ad ↑</a><p class="note">The Canadian Philatelist, January 1892, scan page 2, Royal Philatelic Society of Canada. These are advertised prices in period dollars. The packet symbols are original illustrations. No orders are placed.</p></section>
 <aside><h2>Follow the mail</h2><p><a href="/postmarkplaces/">Find a historic Canadian post office</a></p><p><a id="record-stamp" href="../?kind=Stamp">Record a stamp you own</a></p><p><a href="/mintmarks/">Compare Canadian coins</a></p><p>Your imaginary order stays in this tab until you reload.</p></aside></div></div>
 <!-- common-use-links -->
 <footer>By Jeffrey Dyer · {{ISSUE_LINK}} · <a href="/datadrawer/">Explore Data Drawer</a></footer></main></body></html>
