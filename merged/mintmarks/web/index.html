@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-CA" data-theme="forest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>Look up Canadian coin mintages by year · CoolCode</title>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./tray.css">
+  <script type="module" src="./app.mjs"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+<div class="album" id="cover">
+  <div class="imprint">
+    <p class="series">Canadian circulation coins</p>
+    <h1>{{TITLE}}</h1>
+    <p class="intro">{{DESCRIPTION}}</p>
+    {{COMMITMENTS}}
+    <a id="parent-tool" href="/collectorcatalogue/">← Collector Catalogue</a>
+    <a id="open-game" href="?tray=1997&amp;coin=200&amp;view=play">Play the coin game →</a>
+  </div>
+  <div id="cover-nav" hidden>
+    <span class="stack" aria-hidden="true"></span>
+    <a href="#explore">Look up a coin ↓</a>
+  </div>
+  <div class="tray" role="group" aria-label="Choose a denomination" id="denominations"></div>
+</div>
+<noscript>Enable JavaScript to use the interactive controls.</noscript>
+
+<section id="game" aria-label="The coin flip game" hidden>
+  <div class="game-inner" id="board">
+    <div class="selectors">
+      <label>Mint year<select id="mint-year"></select></label>
+      <label>Pick a coin<select id="mint-kind"></select></label>
+    </div>
+    <div class="mat">
+      <div class="metric" id="metric">Out of 100 coins</div>
+      <div id="dots" role="img"></div>
+      <span class="voice" id="spoken" role="status"></span>
+      <p class="display-note" id="display-note"></p>
+    </div>
+    <div class="play">
+      <p class="caption" id="tray-summary"></p>
+      <div id="challenge">
+        <h2 id="ask"></h2>
+        <div role="group" aria-labelledby="ask" id="choices"></div>
+        <button id="show-tray" class="plain">Flip without guessing ↻</button>
+      </div>
+      <div id="reveal" hidden>
+        <h2 id="verdict" tabindex="-1"></h2>
+        <div class="split-shares" role="group" aria-label="Show the tray by count or by face value">
+          <button id="count" aria-pressed="false">Coin count<b id="count-figure"></b></button>
+          <button id="value" aria-pressed="false">Face value<b id="value-figure"></b></button>
+        </div>
+        <p id="payoff"></p>
+        <div class="round-buttons">
+          <button class="primary" id="next-tray">Next round →</button>
+          <button class="plain" id="retry">Guess again</button>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="plain" id="math">Check the figures ↓</button>
+      <button class="plain" id="copy">Copy link</button>
+      <span id="shared" role="status"></span>
+    </div>
+  </div>
+  <p class="note"><span id="scope"></span></p>
+  <a id="mintages" href="./mintages.csv" download>Download all selected Mint figures (CSV)</a>
+  <details id="ledger">
+    <summary id="ledger-title"></summary>
+    <p>Each line links to the Royal Canadian Mint. Find the selected year in its circulation table. Multiply how many were made by the denomination to get face value.</p>
+    <table>
+      <thead><tr><th scope="col">Mint page</th><th scope="col">Coins made</th><th scope="col">Face value</th></tr></thead>
+      <tbody id="figures"></tbody>
+      <tfoot><tr><th scope="row">Total</th><td id="total-count"></td><td id="total-value"></td></tr></tfoot>
+    </table>
+    <p id="working"></p>
+    <p>A dash means the figure is missing here. Zero means the Mint listed zero. Figures checked December 24, 2026. The tray gives any leftover slots to the largest fractional shares. A small share can round to no slots.</p>
+    <a id="open-year">See this year in the mintage chart →</a>
+  </details>
+</section>
+<div id="explore" hidden>
+  <div><h2>Look up a coin</h2><p>Pick a denomination to compare years or search Numista below.</p></div>
+</div>
+<div class="grid"><article><div class="row picker"><div id="coin" aria-hidden="true"></div><div><label>Coin<select id="kind"></select></label><label>Sample year<select id="year"></select></label></div></div>
+<p class="big" id="number" role="status"></p><p id="explain"></p>
+<div class="date-pair">
+  <label>Compare with<select id="reference"><option value="">Another year…</option></select></label>
+  <button id="swap" disabled>Swap years</button>
+  <p role="status" id="comparison" hidden></p>
+</div>
+<div class="row"><button id="prev">Earlier</button><button id="next">Later</button><button id="switch">Compare coins in this year</button></div>
+<p id="coverage" class="note"></p><p>Try the <a href="?coin=100&amp;year=1987">first loonie in 1987</a> or compare the <a href="?coin=200&amp;year=1996&amp;view=year">first toonie with other 1996 coins</a>.</p><h2 id="heading"></h2><div id="bars"></div>
+<p class="note">Selected years only. Tap a bar to inspect it. A zero is the Mint’s published circulation count. A dash means this selection has no figure. The coin symbol is an illustration.</p>
+<a id="source">Full year list at the Royal Canadian Mint ↗</a>
+<p><a href="./mintages.csv" download>Download all selected years and coins (CSV)</a></p></article>
+<div><aside class="tint"><h2>Which year had the smallest run?</h2><p id="question"></p><div id="answers" class="row"></div><p id="result" role="status"></p><button id="again">Another question</button></aside>
+<section><h2>Look up a coin or banknote</h2><p>You can type any year here, including years outside the chart. Try a country, ruler or design. Check the exact year on the catalogue page because a date range can have gaps. Each search uses one request from a shared monthly allowance.</p>
+<form id="lookup"><label>Search Numista<input id="q" required minlength="2" maxlength="70" value="Canada 25 cents 1991"></label><button class="primary">Search Numista</button></form>
+<p id="notice" role="status"></p><div id="results"></div><small>Source · <a href="https://en.numista.com/">Numista</a>. A search sends your words to CoolCode and Numista. Results are displayed temporarily. Open a matching N# for details and any estimates.</small></section>
+<aside><h2>What is mine worth?</h2><p>Mintage counts how many were made. Condition, variety, demand and how many survived can all affect price. Compare completed sales of the same variety and grade.</p><a id="save">Record my own coin in Collector Catalogue →</a><p><a href="/stampshelf/">Try an 1892 stamp shop</a></p></aside></div></div>
+<p>Selected circulation figures checked December 24, 2026. Annual totals can cover multiple designs. Independent project by CoolCode.</p>
+<!-- common-use-links -->
+<footer><a href="https://coolcode.ca/">← CoolCode.ca</a> · <a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a> · By Jeffrey Dyer · {{ISSUE_LINK}} · <a href="/datadrawer/">Explore Data Drawer</a></footer></main></body></html>

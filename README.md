@@ -3,6 +3,8 @@
 [Open Collector Catalogue](https://coolcode.ca/collectorcatalogue/) · By Jeffrey Dyer
 
 <!-- coolcode:guide -->
+In Mint Marks, guess how much of the face value of the 1997 coin tray came from toonies. Flip the tray to compare their share by count and by value. For a coin you own, try comparing 1991 and 1992 quarters under Find a coin on Numista. Both comparisons use saved Mint figures and keep your entries private.
+
 Guess which 1892 envelope lists more stamp varieties. Load an order slip, change the budget or see what the same packet numbers bought in March. The imaginary order never enters your catalogue.
 
 Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local.
@@ -29,3 +31,14 @@ Type any category or add suggestions to the kinds list in web/index.html. The ve
 ## Check and publish
 
 Run `python3 -m unittest discover -s tests`, `node --test tests/*.test.mjs` and `python3 scripts/build.py`. Install the browser requirements and Playwright Chromium, then run `python3 tests/browser_smoke.py`. Push reviewed changes to main. GitHub Actions tests and publishes dist to Pages. No scheduled data import is needed. The shared CoolCode counter records page visits. Keep private inputs out of issue reports.
+
+## Mint Marks section
+
+[Open Mint Marks](https://coolcode.ca/collectorcatalogue/mintmarks/) · [Source, inputs and refresh instructions](merged/mintmarks/README.md) · [Original revision](https://github.com/jsdyer/mintmarks/tree/396ff52fb6d9b458aa1ddf07ec1a98a3b2e26346)
+
+Maintain this section in `merged/mintmarks/`. The host build runs its offline build before publishing both tools together. Existing URLs under `/mintmarks/` redirect to the same relative paths in the section. Keep its original counter ID, saved settings and data filenames so Collector Catalogue can report the two sections separately and together. The archived repository holds earlier commits. This section has no scheduled collector.
+
+```sh
+(cd merged/mintmarks && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
+python3 scripts/build.py
+```

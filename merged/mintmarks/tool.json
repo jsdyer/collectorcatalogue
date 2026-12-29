@@ -1,0 +1,31 @@
+{
+  "id": "mintmarks",
+  "title": "Mint Marks",
+  "description": "Flip the tray from coin counts to face value. Guess the share of each coin and explore Canadian mintages by year.",
+  "category": "money",
+  "tags": [
+    "numismatics",
+    "coins",
+    "quarter",
+    "penny",
+    "nickel",
+    "dime",
+    "mintage",
+    "loonie",
+    "toonie",
+    "Numista",
+    "face value",
+    "coin tray",
+    "pocket change",
+    "Royal Canadian Mint"
+  ],
+  "icon": "wallet",
+  "url": "/mintmarks/",
+  "source": "https://github.com/jsdyer/mintmarks",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "mixed",
+    "detail": "Selected Royal Canadian Mint circulation counts for 1908–2024, checked December 24, 2026. Optional Numista searches run on request."
+  }
+}

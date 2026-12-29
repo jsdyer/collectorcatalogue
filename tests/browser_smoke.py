@@ -123,6 +123,20 @@ with sync_playwright() as pw:
         assert not errors, errors
         p.screenshot(path=shots / f"{width}.png")
         inventory = p.evaluate("JSON.stringify(localStorage)")
+        p.locator("#coin-challenge").press("Enter")
+        p.wait_for_selector("#choices button")
+        assert p.url == base + "mintmarks/?tray=1997&coin=200&view=play"
+        assert p.locator("body").get_attribute("data-tool-id") == "mintmarks"
+        assert p.locator("#parent-tool").get_attribute("href") == "/collectorcatalogue/"
+        p.get_by_role("button", name="$75.19").press("Enter")
+        assert "Right!" in p.inner_text("#verdict")
+        assert p.evaluate("JSON.stringify(localStorage)") == inventory
+        p.goto(base)
+        p.click("#coin-search summary")
+        p.click("#coin-compare")
+        p.wait_for_selector("#comparison")
+        assert "152,541,000" in p.inner_text("#comparison")
+        p.goto(base)
         p.click("#stamp-challenge")
         p.wait_for_selector("#packets button")
         assert p.url == base + "stampshelf/"
@@ -146,6 +160,10 @@ with sync_playwright() as pw:
             p.click("#stamp-challenge")
         assert game.value.url == base + "stampshelf/"
         game.value.close()
+        with p.context.expect_page(timeout=5000) as tray:
+            p.click("#coin-challenge")
+        assert tray.value.url.startswith(base + "mintmarks/?tray=1997")
+        tray.value.close()
         assert p.input_value("[name=item]") == "Unsaved draft"
         assert not errors, errors
     b.close()

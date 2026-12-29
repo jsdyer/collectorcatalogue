@@ -6,8 +6,8 @@
   <meta name="description" content="{{DESCRIPTION}}">
   <title>Keep a personal coin, stamp and collectible inventory · CoolCode</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./album.css?v=2">
-  <script type="module" src="./app.mjs?v=2"></script>
+  <link rel="stylesheet" href="./album.css?v=3">
+  <script type="module" src="./app.mjs?v=3"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
@@ -31,12 +31,14 @@
       <a href="#action">Entry form</a>
       <a href="#shelves">My shelves</a>
       <a href="#copy">Backups</a>
-      <a id="stamp-challenge" href="./stampshelf/" rel="noopener">1892 stamp challenge · Pick an envelope →</a>
+      <a id="coin-challenge" href="./mintmarks/?tray=1997&amp;coin=200&amp;view=play" rel="noopener">Mint Marks · Flip the 1997 coin tray →</a>
+      <a id="stamp-challenge" href="./stampshelf/" rel="noopener">1892 stamps · Pick an envelope →</a>
     </nav>
     <noscript>Enable JavaScript to use the interactive controls.</noscript>
     <div class="grid">
     <aside aria-labelledby="action"><h2 id="action" tabindex="-1">Add something</h2>
 <details id="coin-search"><summary>Find a coin on Numista</summary>
+<p><a id="coin-compare" href="./mintmarks/?coin=25&amp;year=1991&amp;vs=1992" rel="noopener">Compare 1991 and 1992 Canadian quarters</a> using saved Mint figures.</p>
 <p>Search by country, value and year. Open a match to check the design. You can attach its catalogue number to your entry.</p>
 <p class="note">A search sends your words. Opening specifications uses one more request for that number and loads any credited, openly licensed photos from Numista. Previews expire after 15 minutes or at midnight UTC. Lookups go through CoolCode to <a href="https://en.numista.com/" rel="noreferrer">Numista</a> for this lookup. Your shelf, costs and notes stay in this browser. Results are temporary. Your backup keeps the reference link you choose.</p>
 <form id="lookup"><label>Coin to look up<input type="search" required minlength="2" maxlength="70" autocomplete="off" placeholder="Canada 25 cents 1991"></label><button>Search Numista</button></form>
