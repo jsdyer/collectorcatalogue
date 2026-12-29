@@ -6,8 +6,8 @@
   <meta name="description" content="{{DESCRIPTION}}">
   <title>Keep a personal coin, stamp and collectible inventory · CoolCode</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./album.css?v=3">
-  <script type="module" src="./app.mjs?v=3"></script>
+  <link rel="stylesheet" href="./album.css?v=4">
+  <script type="module" src="./app.mjs?v=4"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
@@ -33,6 +33,7 @@
       <a href="#copy">Backups</a>
       <a id="coin-challenge" href="./mintmarks/?tray=1997&amp;coin=200&amp;view=play" rel="noopener">Mint Marks · Flip the 1997 coin tray →</a>
       <a id="stamp-challenge" href="./stampshelf/" rel="noopener">1892 stamps · Pick an envelope →</a>
+      <a id="brick-compare" href="./bricktimeline/" rel="noopener">Compare LEGO set sizes →</a>
     </nav>
     <noscript>Enable JavaScript to use the interactive controls.</noscript>
     <div class="grid">
@@ -45,7 +46,7 @@
 <p id="notice" role="status"></p><ul id="matches"></ul></details>
 <form id="entry" autocomplete="off">
 <label>Name<input name="item" autocomplete="off" required maxlength="160" placeholder="1991 Canadian quarter"></label>
-<div class="row"><label>Type<input name="kind" list="kinds" maxlength="50" placeholder="e.g. Coin"></label><datalist id="kinds"><option>Coin</option><option>Stamp</option><option>Postcard</option><option>Banknote</option><option>Computer</option><option>Book</option></datalist><label>Year or era<input name="year" maxlength="50" placeholder="Around 1900"></label></div>
+<div class="row"><label>Type<input name="kind" list="kinds" maxlength="50" placeholder="e.g. Coin"></label><datalist id="kinds"><option>Coin</option><option>Stamp</option><option>Postcard</option><option>Banknote</option><option>Computer</option><option>Book</option><option>Building set</option></datalist><label>Year or era<input name="year" maxlength="50" placeholder="Around 1900"></label></div>
 <div class="row"><label>Quantity<input name="qty" type="number" min="1" max="1000000" required value="1"></label><label>Paid for this lot<input name="cost" type="number" min="0" max="100000000" step=".01" placeholder="Optional"></label><label>Currency code<input name="currency" required pattern="[A-Za-z]{3}" maxlength="3" value="CAD"></label></div>
 <label>Condition, location and story<textarea name="note" rows="3" maxlength="3000" placeholder="Found in change in Halifax. Top shelf, tray 2."></textarea></label>
 <label>Reference link, optional<input name="link" type="url" maxlength="800" placeholder="https://"></label>
@@ -75,6 +76,6 @@
 </div>
 {{COMMITMENTS}}
 <section class="tint"><h2 id="copy" tabindex="-1">Keep a copy</h2><p>Download a private backup for another browser or for safekeeping. Import adds new entries, skips identical copies and keeps both versions if an entry changed. Review the file before sharing.</p><button id="backup">Download JSON backup</button><label>Choose a backup to merge<input type="file" accept=".json,application/json" id="file"></label><button id="merge">Merge backup</button><p role="status" id="transfer"></p></section>
-<p><a href="/mintmarks/">Look up Canadian coins</a> · <a href="./stampshelf/">Visit the 1892 stamp shop</a> · <a href="/retrocomputerstore/">Browse original computer prices</a></p>
+<p><a href="./mintmarks/">Look up Canadian coins</a> · <a href="./stampshelf/">Visit the 1892 stamp shop</a> · <a href="/decadebox/retrocomputerstore/">Browse original computer prices</a></p>
 <!-- common-use-links -->
 <footer>By Jeffrey Dyer · {{ISSUE_LINK}} · <a href="/datadrawer/">Explore Data Drawer</a></footer></main></body></html>

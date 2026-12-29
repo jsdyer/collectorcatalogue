@@ -201,8 +201,8 @@ $("merge").onclick = async () => {
     $("transfer").textContent = "Import stopped. " + err.message;
   }
 };
-// Leave a draft entry intact while playing. No form values cross into the game.
-for (const id of ["stamp-challenge", "coin-challenge", "coin-compare"]) {
+// Leave a draft entry intact when opening a section. No form values leave this page.
+for (const id of ["stamp-challenge", "coin-challenge", "coin-compare", "brick-compare"]) {
   $(id).addEventListener("click", (event) => {
     const draft = [...form.elements].some(field => field.value !== field.defaultValue && field.defaultValue !== undefined);
     event.currentTarget.target = draft ? "_blank" : "_self";

@@ -123,6 +123,17 @@ with sync_playwright() as pw:
         assert not errors, errors
         p.screenshot(path=shots / f"{width}.png")
         inventory = p.evaluate("JSON.stringify(localStorage)")
+        p.locator("#brick-compare").press("Enter")
+        p.wait_for_selector("#inspect")
+        assert p.url == base + "bricktimeline/"
+        assert p.locator("body").get_attribute("data-tool-id") == "bricktimeline"
+        assert p.locator("#parent-tool").get_attribute("href") == "/collectorcatalogue/"
+        assert p.inner_text("#difference") == "+1,944 pieces"
+        p.click("#inspect")
+        assert p.locator("#rows tr").count() == 2
+        assert p.locator("#record-set").get_attribute("href") == "/collectorcatalogue/?kind=Building+set"
+        assert p.evaluate("JSON.stringify(localStorage)") == inventory
+        p.goto(base)
         p.locator("#coin-challenge").press("Enter")
         p.wait_for_selector("#choices button")
         assert p.url == base + "mintmarks/?tray=1997&coin=200&view=play"
@@ -164,6 +175,10 @@ with sync_playwright() as pw:
             p.click("#coin-challenge")
         assert tray.value.url.startswith(base + "mintmarks/?tray=1997")
         tray.value.close()
+        with p.context.expect_page(timeout=5000) as blocks:
+            p.click("#brick-compare")
+        assert blocks.value.url == base + "bricktimeline/"
+        blocks.value.close()
         assert p.input_value("[name=item]") == "Unsaved draft"
         assert not errors, errors
     b.close()

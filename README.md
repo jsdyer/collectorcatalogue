@@ -8,6 +8,7 @@ In Mint Marks, guess how much of the face value of the 1997 coin tray came from 
 Guess which 1892 envelope lists more stamp varieties. Load an order slip, change the budget or see what the same packet numbers bought in March. The imaginary order never enters your catalogue.
 
 Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local.
+Compare Café Corner with Assembly Square in Brick Timeline. See the difference in piece counts, then choose Record a set to start an entry for a set you own. Only the item type is filled in.
 <!-- /coolcode:guide -->
 
 ## The 1892 dollar challenge
@@ -40,5 +41,16 @@ Maintain this section in `merged/mintmarks/`. The host build runs its offline bu
 
 ```sh
 (cd merged/mintmarks && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
+python3 scripts/build.py
+```
+
+## Brick Timeline section
+
+[Open Brick Timeline](https://coolcode.ca/collectorcatalogue/bricktimeline/) · [Source, inputs and refresh instructions](merged/bricktimeline/README.md) · [Original revision](https://github.com/jsdyer/bricktimeline/tree/14354a91c1c4bb0f1fc8a3f9d0f1a18b73b23a7c)
+
+Maintain this section in `merged/bricktimeline/`. The host publishes this section alongside its other pages. Existing URLs under `/bricktimeline/` redirect to the same relative paths in the section. Keep its original counter ID, saved settings and data filenames so Collector Catalogue can report sections separately and together. The archived repository holds earlier commits. This section has no scheduled collector.
+
+```sh
+(cd merged/bricktimeline && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
 python3 scripts/build.py
 ```

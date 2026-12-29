@@ -1,7 +1,7 @@
 {
   "id": "collectorcatalogue",
   "title": "Collector Catalogue",
-  "description": "Catalogue collectibles, look up Canadian coin mintages, flip a tray of pocket change or try an 1892 stamp challenge.",
+  "description": "Catalogue collectibles, compare LEGO set sizes, check Canadian coin mintages or try the 1892 stamp challenge.",
   "category": "projects",
   "tags": [
     "inventory",
@@ -27,7 +27,16 @@
     "coin tray",
     "face value",
     "toonie",
-    "quarter"
+    "quarter",
+    "Brick Timeline",
+    "LEGO",
+    "Rebrickable",
+    "building sets",
+    "pieces",
+    "themes",
+    "history",
+    "CSV",
+    "toy catalogue"
   ],
   "icon": "list-ordered",
   "url": "/collectorcatalogue/",
@@ -36,7 +45,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Your inventory stays in your browser. Mint Marks uses selected Royal Canadian Mint circulation counts from 1908 to 2024. Optional lookups contact Numista through CoolCode. Stamp Shelf uses two 1892 issues of The Canadian Philatelist."
+    "detail": "Inventory and files stay local. Sources include LEGO instructions or your Rebrickable files, selected Royal Canadian Mint counts from 1908 to 2024 and two 1892 issues of The Canadian Philatelist. Optional coin searches contact Numista via CoolCode."
   },
   "use_cases": [
     {
@@ -46,6 +55,10 @@
     {
       "path": "mintmarks/",
       "title": "Flip the 1997 Canadian coin tray"
+    },
+    {
+      "path": "bricktimeline/",
+      "title": "Compare LEGO sets by year and theme"
     }
   ]
 }

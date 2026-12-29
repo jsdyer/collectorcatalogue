@@ -146,9 +146,10 @@ def build(root=ROOT):
             (directory / "index.html").write_text(body, encoding="utf-8")
         if root == ROOT:
             build_stampshelf(stage)
-            section = root / "merged/mintmarks"
-            subprocess.run([sys.executable, "scripts/build.py"], cwd=section, check=True)
-            shutil.copytree(section / "dist", stage / "mintmarks", ignore=shutil.ignore_patterns(".nojekyll"))
+            for slug in ("mintmarks", "bricktimeline"):
+                section = root / "merged" / slug
+                subprocess.run([sys.executable, "scripts/build.py"], cwd=section, check=True)
+                shutil.copytree(section / "dist", stage / slug, ignore=shutil.ignore_patterns(".nojekyll"))
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()
