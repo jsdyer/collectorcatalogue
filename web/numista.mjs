@@ -1,6 +1,6 @@
 // Keep remote results outside the entry form. Only an explicitly chosen N# link crosses over.
 const endpoint =
-  "https://coolcode-visitor-api.jeffdyer.workers.dev/api/mintmarks/search";
+  "https://api.coolcode.ca/api/mintmarks/search";
 export function lookup(entry) {
   const form = document.querySelector("#lookup"),
     field = form.querySelector("input"),

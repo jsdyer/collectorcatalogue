@@ -216,7 +216,7 @@ $("lookup").onsubmit = async (e) => {
   $("notice").textContent = "Checking Numista…";
   try {
     const r = await fetch(
-      "https://coolcode-visitor-api.jeffdyer.workers.dev/api/mintmarks/search",
+      "https://api.coolcode.ca/api/mintmarks/search",
       {
         method: "POST",
         signal: job.signal,
